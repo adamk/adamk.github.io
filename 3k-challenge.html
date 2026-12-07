@@ -798,6 +798,32 @@
   }
 </style>
 
+
+  <style>
+    .series2-summary .series2-metrics {
+      display: grid;
+      gap: 24px 32px;
+      margin: 24px 0;
+    }
+    .series2-summary .series2-primary-metrics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .series2-summary .series2-secondary-metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .series2-summary .stat-value { white-space: nowrap; }
+    @media (max-width: 1100px) {
+      .series2-summary .series2-primary-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .series2-summary .series2-primary-metrics,
+      .series2-summary .series2-secondary-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="foxchase-site-header">
@@ -845,18 +871,20 @@
         A public day-by-day record of Foxchase Trading’s small-account 0DTE series, documenting results, drawdowns, decisions, execution, and lessons rather than presenting a smooth or repeatable return path.
       </p>
 
-<div class="card" style="margin:24px 0;" role="region" aria-labelledby="series2Title">
+<div class="card series2-summary" style="margin:24px 0;" role="region" aria-labelledby="series2Title">
   <h2 id="series2Title" style="margin-top:0;">Small Account Series II <span class="pill">Live</span></h2>
   <p class="intro">Series II was paused on November 19 following a Schwab/Thinkorswim execution issue. The incident remains documented separately from the completed strategy sessions.</p>
   <p class="intro">An aggressive small-account compounding experiment using selective 0DTE directional trading.</p>
   <h3>What&rsquo;s different in Series II</h3>
   <p class="intro"><strong>Margin-enabled account instead of cash account.</strong> This removes settled-cash restrictions so an early trade can be exited when wrong without blocking another qualified opportunity later in the session. Margin is not being used to intentionally increase option leverage.</p>
   <p class="intro"><strong>Expanded trade qualification.</strong> The original Foxchase regime/z-score framework remains the foundation. Recurring SPX and NDX 0DTE <a href="/setups/gex-profiles/">GEX Profiles</a> now contribute alongside named setups and other market context; qualification considers the complete opportunity, not a match to one named setup.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin:18px 0;">
+  <div class="series2-metrics series2-primary-metrics">
     <div><div class="stat-label">Starting Balance</div><div class="stat-value">$3,000</div></div>
     <div><div class="stat-label">Current Balance</div><div class="stat-value">$8,300.25</div></div>
     <div><div class="stat-label">Total Series P&amp;L</div><div class="stat-value green">+$5,300.25</div></div>
     <div><div class="stat-label">Total Return</div><div class="stat-value green">+176.68%</div></div>
+  </div>
+  <div class="series2-metrics series2-secondary-metrics">
     <div><div class="stat-label">Green Day Rate</div><div class="stat-value green">100.0%</div></div>
     <div><div class="stat-label">Days Logged</div><div class="stat-value">5</div></div>
     <div><div class="stat-label">Peak</div><div class="stat-value">$8,300.25</div></div>
