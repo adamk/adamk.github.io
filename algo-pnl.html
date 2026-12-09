@@ -3,8 +3,8 @@
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZKVBZ3QJ1F"></script>
-  <script src="/js/core-period-research.js?v=20261103-performance-drawdown"></script>
-  <script src="/js/core-period-page.js?v=20261103-performance-drawdown"></script>
+  <script src="/js/core-period-research-20261208.js"></script>
+  <script src="/js/core-period-page-20261208.js"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -612,6 +612,7 @@
     </section>
 
     <h2>Historical Strategy Research</h2>
+    <p class="small">Strategy results through December 8, 2026. September 22, 2026 is excluded from all three portfolios.</p>
     <p class="small">Historical modeled CORE performance is shown with Natural NBBO and Natural NBBO + $0.01 Slippage. These are not actual brokerage executions or verified live-account performance.</p>
     <p class="small">CORE models intraday SPY options credit spreads. Each setup has its own entry and exit rules. A spread pairs a short option with a long option of the same type at a different strike, collecting an initial credit and defining the spread’s risk at expiration.</p>
     <p class="small">Each starting year is a separate $10,000 simulation. Both execution models use minute-resolution quotes and the same trades and quantities. The matched-slippage model adds $0.01 of adverse execution per leg on entry and exit. The equity and drawdown charts use closed trades, so they omit fluctuations while a trade is open.</p>
@@ -640,6 +641,7 @@
             <div><dt>Net profit factor</dt><dd id="coreComparisonSlippageProfitFactor">—</dd></div>
             <div><dt>Ending modeled equity</dt><dd id="coreComparisonSlippageEndingEquity">—</dd></div>
             <div><dt>Cumulative return</dt><dd id="coreComparisonSlippageReturn">—</dd></div>
+            <div><dt>CAGR</dt><dd id="coreComparisonSlippageCagr">—</dd></div>
             <div><dt>Maximum drawdown</dt><dd id="coreComparisonSlippageMaxDrawdown">—</dd></div>
             <div><dt>Net expectancy per trade</dt><dd id="coreComparisonSlippageExpectancy">—</dd></div>
             <div><dt>95% session-cluster expectancy interval</dt><dd id="coreComparisonSlippageExpectancyCI">—</dd></div>
@@ -659,6 +661,7 @@
             <div><dt>Net profit factor</dt><dd id="coreComparisonNaturalProfitFactor">—</dd></div>
             <div><dt>Ending modeled equity</dt><dd id="coreComparisonNaturalEndingEquity">—</dd></div>
             <div><dt>Cumulative return</dt><dd id="coreComparisonNaturalReturn">—</dd></div>
+            <div><dt>CAGR</dt><dd id="coreComparisonNaturalCagr">—</dd></div>
             <div><dt>Maximum drawdown</dt><dd id="coreComparisonNaturalMaxDrawdown">—</dd></div>
             <div><dt>Net expectancy per trade</dt><dd id="coreComparisonNaturalExpectancy">—</dd></div>
             <div><dt>95% session-cluster expectancy interval</dt><dd id="coreComparisonNaturalExpectancyCI">—</dd></div>
@@ -671,7 +674,7 @@
       <details class="small" id="alpacaFeeMethodology"><summary>Modeled Alpaca SPY options fees and execution limits</summary>
         <p>Alpaca's published schedule generally lists $0 commissions for qualifying standard retail ETF-option flow, while pass-through regulatory and clearing fees still apply. The actual account classification, routing, partner terms and historical fee statements were not inspected. The historical model applies dated SEC and FINRA rates and uses the nearest retained Alpaca ORF/OCC/CAT schedule snapshot as an explicitly labeled retrospective approximation when an exact dated schedule is unavailable. Each fee type is aggregated by account and day and rounded up to cents.</p>
         <p>Natural NBBO uses historical bid/ask leg quotes. Natural NBBO + $0.01 Slippage applies additional adverse slippage to the same historical trades and contract quantities; it changes execution prices, not trade selection. It does not simulate how lower equity could change later position sizing or order eligibility, and it is not a full live broker execution simulation. Modeled fees and slippage are not actual brokerage charges or executions. Historical quote prices do not guarantee complex-order fills, capacity or queue priority. This retrospective study does not establish a prospective trading edge.</p>
-        <p>Sources: <a href="https://files.alpaca.markets/disclosures/BrokFeeSched.pdf">Alpaca Brokerage Fee Schedule</a>, <a href="https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2">SEC fee rates</a>, and <a href="https://www.finra.org/sites/default/files/2024-11/sr-finra-2024-019.pdf">FINRA fee schedule</a>.</p>
+        <p>Sources: <a href="https://files.alpaca.markets/disclosures/BrokFeeSched.pdf">Alpaca Brokerage Fee Schedule</a>, <a href="https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2">SEC fee rates</a>, the <a href="https://www.finra.org/sites/default/files/2024-11/sr-finra-2024-019.pdf">FINRA fee schedule</a>, and the <a href="https://www.sec.gov/files/rules/sro/finra/2026/34-106409.pdf">fourth-quarter TAF pause</a>.</p>
       </details>
       <h4>Per-setup results</h4>
       <div class="historical-scale-control">
@@ -689,7 +692,7 @@
         </table>
       </div>
       <p class="small">R5 EM Lower Rejection produced zero trades under the captured effective research configuration; its per-trade statistics are not applicable.</p>
-      <h4>Yearly net P&amp;L</h4>
+      <h4>Annual net P&amp;L and return</h4>
       <div class="research-table-wrap" role="region" aria-label="Yearly net P and L for the two execution comparisons" tabindex="0">
         <table class="research-table">
           <caption class="visually-hidden">Yearly CORE replay net P&amp;L for the selected period under both execution comparisons</caption>
@@ -697,50 +700,12 @@
           <tbody id="coreYearlyTableBody"></tbody>
         </table>
       </div>
-      <h4>Historical quote observations by year</h4>
-      <div class="research-table-wrap" role="region" aria-label="Historical requested option quote quality by year" tabindex="0">
-        <table class="research-table">
-          <caption class="visually-hidden">Requested OCC contract-minute quote availability and bid-ask spread distribution for the 2023–2026 CORE research inputs</caption>
-          <thead><tr><th scope="col">Year</th><th scope="col">Requested contract-minutes</th><th scope="col">Valid quote availability</th><th scope="col">Missing</th><th scope="col">Provider no-data</th><th scope="col">Invalid / crossed</th><th scope="col">Option bid-ask spread p25 / median / p75</th></tr></thead>
-          <tbody id="coreQuoteQualityBody"></tbody>
-        </table>
-      </div>
       <ul class="small" id="corePeriodLimitations"></ul>
       <p class="small" id="coreSlippageDataStatus" aria-live="polite"></p>
     </section>
-    <section aria-labelledby="coreBenchmarkTitle" id="coreBenchmarkComparison">
-      <h3 id="coreBenchmarkTitle">CORE benchmark comparison</h3>
-      <p class="small" id="coreBenchmarkDescription">Each selected period uses a shared $10,000 pre-session baseline when the retained adjusted SPY source contains the prior close. The first plotted session close includes that session’s strategy result and benchmark returns. September 21, 2026 is the common validated endpoint; September 22 candidate data is excluded.</p>
-      <div class="historical-scale-control">
-        <label for="coreBenchmarkSelection">Benchmark metrics</label>
-        <select id="coreBenchmarkSelection" aria-label="Select CORE execution comparison for benchmark metrics">
-          <option value="natural_nbbo_plus_slippage" selected>Natural NBBO + $0.01 Slippage</option>
-          <option value="natural_nbbo">Natural NBBO</option>
-        </select>
-      </div>
-      <div class="research-table-wrap" role="region" aria-label="CORE benchmark returns through September 21, 2026" tabindex="0">
-        <table class="research-table">
-          <caption class="visually-hidden">Selected CORE execution comparison, cash, excess return and adjusted SPY common-end benchmark returns</caption>
-          <thead><tr><th scope="col">Metric</th><th scope="col">Return</th></tr></thead>
-          <tbody>
-            <tr><th scope="row" id="coreBenchmarkComparisonName">CORE — Natural NBBO + $0.01 Slippage</th><td id="coreBenchmarkStrategyReturn">—</td></tr>
-            <tr><th scope="row">Risk-Free / Cash</th><td id="coreBenchmarkCashReturn">—</td></tr>
-            <tr><th scope="row">Excess Return over Cash</th><td id="coreBenchmarkExcessReturn">—</td></tr>
-            <tr><th scope="row">SPY Buy &amp; Hold (adjusted)</th><td id="coreBenchmarkSPYReturn">—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small" id="coreBenchmarkStatus" aria-live="polite"></p>
-      <details class="small" id="coreBenchmarkMethodology"><summary>CORE benchmark methodology</summary>
-        <p>For historical comparisons, cash uses the U.S. Treasury’s daily 3-month par yield (BC_3MONTH). Annual yield percentage ÷ 100 ÷ 365 accrues and compounds by calendar day. Each day uses the latest prior-dated observation, carried for at most seven calendar days, including weekends and holidays. Longer gaps make cash and excess return unavailable; rates are not backfilled or substituted.</p>
-        <p>Where the retained adjusted-price source has a close before the first period session, strategy, cash and adjusted SPY use the same $10,000 pre-session baseline at that close. The first plotted close includes the first session’s closed-trade strategy P&amp;L, SPY return, and Treasury cash accrual. All series then run through the common validated September 21, 2026 endpoint. Cash is an accrual proxy, not an investable total-return index or guarantee of realized return; it excludes taxes, fees and Treasury price changes. Excess return is strategy cumulative return minus cash cumulative return, in percentage points.</p>
-        <p>SPY uses Alpaca’s dividend- and split-adjusted SIP prices. The retained series begins on January 4, 2023 and has no preceding adjusted close for the full-history period; the page therefore omits its aligned cash and SPY benchmark returns rather than estimating or substituting a baseline.</p>
-        <p>Sources: <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed">U.S. Treasury daily rates</a> and <a href="https://docs.alpaca.markets/reference/stockbars">Alpaca historical stock bars</a>.</p>
-      </details>
-    </section>
     <section aria-labelledby="corePortfolioTitle" id="corePortfolioComparison">
       <h3 id="corePortfolioTitle">Historical CORE Performance</h3>
-      <p class="small" id="corePortfolioDescription">Daily cumulative modeled closed-trade equity from independently verified trade ledgers, normalized to $10,000, through September 21, 2026. These are closed-trade equity curves, not intraday mark-to-market account equity. Non-evaluable strategy dates remain visible as gaps; no strategy values are interpolated.</p>
+      <p class="small" id="corePortfolioDescription">Daily cumulative modeled closed-trade equity from independently verified trade ledgers, normalized to $10,000, through December 8, 2026. These are closed-trade equity curves, not intraday mark-to-market account equity. Non-evaluable strategy dates remain visible as gaps; no strategy values are interpolated.</p>
     <div class="core-performance-controls">
       <div class="historical-scale-control">
         <label for="corePerformanceDisplay">Display</label>
@@ -758,7 +723,7 @@
     </div>
       <p class="small" id="corePortfolioScaleStatus" aria-live="polite">Linear scale: equal spacing represents equal dollar changes. Use Logarithmic to compare percentage growth.</p>
       <div class="chart-box research-chart-box" style="height:390px;">
-        <canvas id="corePortfolioChart" style="height:100% !important;" aria-label="Daily cumulative closed-trade CORE Natural NBBO and Natural NBBO plus $0.01 Slippage equity curves, with cash and adjusted SPY where available, all starting at $10,000"></canvas>
+        <canvas id="corePortfolioChart" style="height:100% !important;" aria-label="Daily cumulative closed-trade CORE Natural NBBO and Natural NBBO plus $0.01 Slippage equity curves, all starting at $10,000"></canvas>
       </div>
       <p class="small" id="corePortfolioStatus" aria-live="polite">Loading verified CORE comparison curves…</p>
     </section>
