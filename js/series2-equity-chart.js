@@ -5,6 +5,7 @@
   const tooltip = document.getElementById('series2ChartTooltip');
   const sessions = JSON.parse(document.getElementById('series2EquityData').textContent);
   const money = value => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const balanceLabel = session => session.balanceType === 'intraday' ? 'documented intraday balance' : session.day ? 'closing balance' : 'starting balance';
   const date = value => new Intl.DateTimeFormat('en-US', {
     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
   }).format(new Date(value + 'T00:00:00Z'));
@@ -29,7 +30,7 @@
     svg.setAttribute('width', width);
     svg.setAttribute('height', height);
     svg.append(node('title', { id: 'chartTitle' }, 'Series II documented equity curve'));
-    svg.append(node('desc', { id: 'chartDesc' }, 'Documented strategy-session closing balances. Each day links to its archive entry. The November 19 incident and external recapitalization are accounted for separately.'));
+    svg.append(node('desc', { id: 'chartDesc' }, 'Documented strategy-session balances. Day 7 is an intraday observation pending a verified final balance. Each day links to its archive entry. The November 19 incident and external recapitalization are accounted for separately.'));
     for (let tick = 0; tick <= 4; tick++) {
       const value = ceiling * tick / 4;
       svg.append(node('line', { x1: margin.left, x2: width - margin.right, y1: y(value), y2: y(value), stroke: 'rgba(159,176,204,.18)' }));
@@ -43,8 +44,8 @@
     function show(session, index) {
       tooltip.replaceChildren();
       const title = document.createElement('strong');
-      title.textContent = `${session.day ? `Day ${session.day}` : 'Start'} · ${date(session.date)}`;
-      tooltip.append(title, document.createTextNode(`${money(session.balance)} ${session.day ? 'closing' : 'starting'} balance`));
+      title.textContent = `${session.day ? `Day ${session.day}` : 'Start'} · ${date(session.date)}${session.observedAt ? ` · ${session.observedAt}` : ''}`;
+      tooltip.append(title, document.createTextNode(`${money(session.balance)} ${balanceLabel(session)}`));
       tooltip.hidden = false;
       const left = Math.max(scroller.scrollLeft + 8, Math.min(x(index) - tooltip.offsetWidth / 2, scroller.scrollLeft + scroller.clientWidth - tooltip.offsetWidth - 8));
       tooltip.style.left = `${left}px`;
@@ -52,7 +53,7 @@
     }
     sessions.forEach((session, index) => {
       const target = session.day && document.getElementById(`day-${session.day}`);
-      const point = node(target ? 'a' : 'g', { class: 'equity-point', 'data-day': session.day, tabindex: 0, 'aria-label': `${session.day ? `Day ${session.day}` : 'Start'}, ${date(session.date)}, ${money(session.balance)} ${session.day ? 'closing' : 'starting'} balance` });
+      const point = node(target ? 'a' : 'g', { class: 'equity-point', 'data-day': session.day, tabindex: 0, 'aria-label': `${session.day ? `Day ${session.day}` : 'Start'}, ${date(session.date)}${session.observedAt ? `, ${session.observedAt}` : ''}, ${money(session.balance)} ${balanceLabel(session)}` });
       if (target) point.setAttribute('href', `#day-${session.day}`);
       const band = plotWidth / Math.max(1, sessions.length - 1);
       const left = Math.max(0, x(index) - band / 2);
