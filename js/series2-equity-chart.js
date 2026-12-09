@@ -30,7 +30,7 @@
     svg.setAttribute('width', width);
     svg.setAttribute('height', height);
     svg.append(node('title', { id: 'chartTitle' }, 'Series II documented equity curve'));
-    svg.append(node('desc', { id: 'chartDesc' }, 'Documented strategy-session balances. Day 7 is an intraday observation pending a verified final balance. Each day links to its archive entry. The November 19 incident and external recapitalization are accounted for separately.'));
+    svg.append(node('desc', { id: 'chartDesc' }, 'Documented strategy-session balances. Day 7 is an intraday observation, not a numerical ending balance. Each day links to its archive entry. The November 19 incident and external recapitalization are accounted for separately.'));
     for (let tick = 0; tick <= 4; tick++) {
       const value = ceiling * tick / 4;
       svg.append(node('line', { x1: margin.left, x2: width - margin.right, y1: y(value), y2: y(value), stroke: 'rgba(159,176,204,.18)' }));
