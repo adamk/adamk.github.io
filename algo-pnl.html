@@ -600,13 +600,21 @@
       </div>
     </section>
 
+    <section class="pnl-note" aria-labelledby="paper-performance-title">
+      <h2 id="paper-performance-title">Paper trading</h2>
+      <p>During the intraday Paper trial, November 30 and December 1, 2026 both closed with no signal, zero trades and $0 in gross realized trading P&amp;L. Paper trading uses a simulated brokerage account.</p>
+      <p>December 2 was reconciled with no orders. The December 3 run stopped before entry, and the December 4 session record requires reconciliation. A return for the full five-session trial is unavailable.</p>
+    </section>
+
     <section class="pnl-note" role="status" aria-labelledby="live-performance-paused-title">
       <h2 id="live-performance-paused-title">Live Performance Reporting Paused</h2>
-      <p>Live algorithm performance reporting is temporarily unavailable while execution reliability and trade reconciliation are being reviewed. Historical research results remain available separately.</p>
+      <p>Live algorithm performance reporting is temporarily unavailable while execution reliability and trade reconciliation are being reviewed. Live figures require actual brokerage fills reconciled to the strategy. Paper fills and historical simulations are reported separately.</p>
     </section>
 
     <h2>Historical Strategy Research</h2>
     <p class="small">Historical modeled CORE performance is shown with Natural NBBO and Natural NBBO + $0.01 Slippage. These are not actual brokerage executions or verified live-account performance.</p>
+    <p class="small">CORE models intraday SPY options credit spreads. Each setup has its own entry and exit rules. A spread pairs a short option with a long option of the same type at a different strike, collecting an initial credit and defining the spread’s risk at expiration.</p>
+    <p class="small">Each starting year is a separate $10,000 simulation. Both execution models use minute-resolution quotes and the same trades and quantities. The matched-slippage model adds $0.01 of adverse execution per leg on entry and exit. The equity and drawdown charts use closed trades, so they omit fluctuations while a trade is open.</p>
     <section class="core-slippage-section" id="coreSlippageResearch" aria-labelledby="coreSlippageTitle">
       <h3 id="coreSlippageTitle">Historical CORE Study</h3>
       <div class="historical-scale-control">
