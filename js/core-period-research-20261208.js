@@ -109,7 +109,7 @@ const CorePeriodResearch = (() => {
         const annual = period.yearly_net_pnl.reduce((sum,row)=>sum+row[id],0);
         assert(Math.abs(annual-metrics.get(id).net_pnl) <= 0.011, "period_yearly_reconciliation_failed");
       }
-      assert(Array.isArray(period.setups) && period.setups.length === 6, "period_setup_results_invalid");
+      assert(Array.isArray(period.setups) && period.setups.length === 5, "period_setup_results_invalid");
       for (const id of COMPARISON_IDS) {
         const setupRows = period.setups.map(row=>row.comparisons?.[id]);
         assert(setupRows.every(Boolean) &&

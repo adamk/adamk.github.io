@@ -28,6 +28,9 @@ test("December strategy release reconciles each portfolio and keeps the Septembe
   assert.equal(payload.default_period,"2024_2026");
   for(const period of payload.periods){
     const view=core.periodView(payload,period.id);
+    assert.deepEqual(period.setups.map(row=>row.label),[
+      "R1 EM Bear","R1 SPX Narrow","R4 Failed PML Reclaim","R4 PML Break","R5 Late Lower EM"
+    ]);
     const curves=period.equity_curves;
     assert.deepEqual(Object.keys(curves).sort(),["basis","dates",...core.COMPARISON_IDS].sort());
     assert.equal(curves.dates.at(-1),"2026-12-08");
