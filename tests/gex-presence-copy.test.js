@@ -89,7 +89,7 @@ function harness(replies, {includeGex = true} = {}) {
 }
 
 test("GEX copy explains the count's scope and starts with an unavailable value", () => {
-  assert.match(html, /Connected GEX browser sessions:\s*<span id="gex-online">—<\/span>/);
+  assert.match(html, /Active sessions:\s*<span id="gex-online">—<\/span>/);
   assert.match(html, /Local-only dashboards are excluded/);
   assert.match(html, /one person can have multiple sessions/);
   assert.match(html, /href="https:\/\/github\.com\/adamk\/foxchase-gex"/);
