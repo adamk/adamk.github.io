@@ -427,13 +427,18 @@
           <i class="fa-brands fa-github"></i>
           Foxchase GEX Dashboard
         </a>
-        <span class="small text-muted free-tool-online-count" aria-live="polite">
-          Active browser sessions: <span id="gex-online">0</span>
+        <span class="small text-muted free-tool-online-count" aria-live="polite"
+              aria-describedby="gex-presence-note" title="An em dash means the current count is unavailable.">
+          Connected GEX browser sessions: <span id="gex-online">—</span>
         </span>
       </div>
       <p class="small text-muted free-tool-requirement mt-2 mb-0">
         Self-run SPX and NDX 0DTE gamma-exposure dashboard. Requires an approved Schwab
         Individual Developer app. Your Schwab credentials and OAuth token stay on your computer.
+      </p>
+      <p id="gex-presence-note" class="small text-muted free-tool-requirement mt-2 mb-0">
+        Counts recent browser heartbeats to Foxchase's shared server.
+        Local-only dashboards are excluded; one person can have multiple sessions.
       </p>
 
       <p class="mt-4">
@@ -573,8 +578,7 @@
   <script>
     (() => {
       const presenceSources = [
-        ['exz-online', 'https://exz-api.foxchasetrading.com/api/public/exz-presence'],
-        ['gex-online', 'https://compute.foxchasetrading.com/api/community/presence']
+        ['exz-online', 'https://exz-api.foxchasetrading.com/api/public/exz-presence']
       ];
       presenceSources.forEach(([targetId, url]) => {
         const target = document.getElementById(targetId);
@@ -589,6 +593,7 @@
       });
     })();
   </script>
+  <script src="/js/gex-presence.js"></script>
 
   <!-- New Year Coupon Modal -->
   <div class="modal fade" id="couponModal" tabindex="-1" aria-labelledby="couponModalLabel" aria-hidden="true">
