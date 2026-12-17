@@ -440,23 +440,28 @@
             <p>An open-source trading terminal built for 0DTE SPX credit spreads. Connect your Schwab account, simulate trades, and manage positions with customizable risk controls.</p>
             <ul class="ps-3 mb-3">
               <li>Delta-based strike selection</li>
-              <li>Paper and shadow trading</li>
+              <li>Paper trading with simulated fills</li>
               <li>Live Schwab API integration</li>
               <li>Automated profit targets and stop losses</li>
               <li>Position sizing and daily risk controls</li>
               <li>Trade history and P&amp;L tracking</li>
             </ul>
+            <aside class="alert alert-warning small" aria-label="Live trading risk">
+              <strong>Live orders use real money.</strong> Options trading can cause substantial losses. Stale quotes, software errors and outages can prevent exits. Stops and risk limits cannot guarantee a fill or cap your losses. Verify orders and positions directly with Schwab.
+              <a class="alert-link" href="https://github.com/adamk/thinkandwin/blob/main/DISCLAIMER.md">Read the full risk disclosure</a>
+            </aside>
             <a class="btn btn-free" href="https://github.com/adamk/thinkandwin" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
           </div>
           <div class="col-lg-7">
             <a class="d-block" href="/images/thinkandwin-paper-desk.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution thinkandwin Paper Desk screenshot">
-              <img class="img-fluid rounded-3 border" src="/images/thinkandwin-paper-desk.png" width="1060" height="800" alt="thinkandwin Paper Desk trading dashboard" loading="lazy">
+              <img class="img-fluid rounded-3 border" src="/images/thinkandwin-paper-desk.png" width="1240" height="1597" style="max-height: 640px; width: auto" alt="thinkandwin Paper spread preview with synthetic quotes and an expiration payoff chart" loading="lazy">
             </a>
           </div>
         </div>
         <footer class="border-top mt-4 pt-3 small text-secondary">
-          <p class="mb-1">Free and open source · MIT License · macOS · Built with Rust &amp; Tauri</p>
+          <p class="mb-1">Free and open source · MIT License · macOS and Windows · Built with Rust &amp; Tauri</p>
           <p class="mb-0">Experimental software. Live order execution has not yet been fully validated with real fills. Start with paper trading.</p>
+          <p class="mb-0">Provided as is without warranty or investment advice. To the extent permitted by law, Foxchase Trading, LLC and the developers and contributors disclaim liability for trading losses and other damages from use of this software. thinkandwin is independently developed and is neither affiliated with nor endorsed by Charles Schwab.</p>
         </footer>
       </section>
     </div>
