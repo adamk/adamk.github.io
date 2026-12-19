@@ -13,8 +13,8 @@ test("public CORE page no longer loads the obsolete combined comparison datasets
   const page=text("algo-pnl.html");
   for(const name of ["historical_comparison_20261013.json","combined_research_20261003.json","multiday_research_20261003.json"])
     assert.equal(page.includes(name),false,name);
-  assert.match(page,/core-period-page-20261208\.js/);
-  assert.match(text("js/core-period-page-20261208.js"),/core-strategy-20261208\.json/);
+  assert.match(page,/core-period-page-20261218\.js/);
+  assert.match(text("js/core-period-page-20261218.js"),/core-strategy-20261218\.json/);
   assert.doesNotMatch(page,/coreBenchmarkSelection/);
   assert.match(page,/corePortfolioChart/);
   assert.match(page,/Natural NBBO \+ \$0\.01 Slippage/);
@@ -22,9 +22,9 @@ test("public CORE page no longer loads the obsolete combined comparison datasets
 });
 
 test("December strategy release reconciles each portfolio and keeps the September gap",()=>{
-  const core=require("../js/core-period-research-20261208.js");
-  const payload=core.validatePayload(read("data/core-strategy-20261208.json"));
-  const trades={"2023_2026":181,"2024_2026":146,"2025_2026":109};
+  const core=require("../js/core-period-research-20261218.js");
+  const payload=core.validatePayload(read("data/core-strategy-20261218.json"));
+  const trades={"2023_2026":183,"2024_2026":148,"2025_2026":111};
   assert.equal(payload.default_period,"2024_2026");
   for(const period of payload.periods){
     const view=core.periodView(payload,period.id);
@@ -33,7 +33,7 @@ test("December strategy release reconciles each portfolio and keeps the Septembe
     ]);
     const curves=period.equity_curves;
     assert.deepEqual(Object.keys(curves).sort(),["basis","dates",...core.COMPARISON_IDS].sort());
-    assert.equal(curves.dates.at(-1),"2026-12-08");
+    assert.equal(curves.dates.at(-1),"2026-12-18");
     const gap=curves.dates.indexOf("2026-09-22");
     assert.ok(gap>=0);
     for(const row of period.comparisons){
