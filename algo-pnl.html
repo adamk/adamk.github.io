@@ -596,6 +596,17 @@
 #coreRules dt{font-size:13px;color:#4b6278;font-weight:500}
 #coreRules dd{margin:2px 0 0;font-variant-numeric:tabular-nums;font-weight:600}
 @media(max-width:900px){#coreRules dl{grid-template-columns:1fr 1fr}#coreRules .rules-body{padding:0 13px 12px}}
+#limitOrderStudy{margin:1.5rem 0;border:1px solid #cedbe6;border-radius:10px;background:white;color:#20354a;font-size:15px;line-height:1.55}
+#limitOrderStudy summary{cursor:pointer;font-size:16px;font-weight:600;padding:14px 16px;background:#f2f6fa;border-radius:10px;color:#193f63}
+#limitOrderStudy summary:focus-visible{outline:3px solid #3979db;outline-offset:3px}
+#limitOrderStudy .study-body{padding:0 16px 4px;max-width:84ch}
+#limitOrderStudy p{margin:14px 0}
+#limitOrderStudy table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;color:inherit;font-size:inherit}
+#limitOrderStudy :is(th,td){text-align:right;white-space:nowrap;padding:7px 4px;border-bottom:1px solid #dce5ed}
+#limitOrderStudy th:first-child{text-align:left;white-space:normal}
+#limitOrderStudy tbody th{font-weight:400}
+#limitOrderStudy tfoot{font-weight:650;background:#f2f6fa}
+@media(max-width:480px){#limitOrderStudy .study-body{padding:0 10px 2px}#limitOrderStudy table{font-size:13px}#limitOrderStudy summary{padding:12px 10px}}
 </style>
 </head>
 <body>
@@ -800,6 +811,25 @@
 </details><details><summary>Coverage and exclusions</summary>      <ul class="small" id="corePeriodLimitations"></ul>
 </details>      <p class="small" id="coreSlippageDataStatus" aria-live="polite"></p>
     </section>
+    <details id="limitOrderStudy">
+      <summary>Limit-order replay · 5% risk cap · 2023–2026</summary>
+      <div class="study-body">
+        <p><strong>January 4, 2023 through December 18, 2026</strong> · Fixed period</p>
+        <p>The simulated account grew from $10,000 to <strong>$14,417.83 (+44.18%)</strong>, including 16 estimated exits. SPY buy and hold returned <strong>+99.38%</strong> with dividends reinvested.</p>
+        <p>This replay capped contractual loss per position at 5% of equity and used individual quote updates. The main chart uses a 15% sizing target and minute quotes. The difference in returns reflects more than order execution.</p>
+        <p>We required enough quoted size on both legs at the spread limit or better. We checked stops every 10 seconds. Of 193 opening opportunities, 101 produced a modeled entry on the first attempt and seven on a later signal. We treated entry orders with rejected price changes as unfilled. Quotes cannot confirm full or partial fills.</p>
+        <table aria-label="Modeled net profit and loss by exit method">
+          <thead><tr><th scope="col">Exit method</th><th scope="col">Positions</th><th scope="col">Net P&amp;L</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Quote-supported close</th><td>92</td><td>+$3,419.74</td></tr>
+            <tr><th scope="row">Estimated at expiration</th><td>16</td><td>+$998.09</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>108</td><td>+$4,417.83</td></tr></tfoot>
+        </table>
+        <p><strong>How much do the estimates matter?</strong> When quotes could not establish a closing fill, we estimated the spread’s intrinsic value using the close of SPY’s 3:59 p.m. ET bar. We also tested two extremes, recalculating later position sizes each time. If all 16 spreads took the maximum loss, the return was <strong>−25.14%</strong>. If all 16 expired worthless, it was <strong>+44.61%</strong>.</p>
+        <p class="small">Results include estimated option fees, with only opening fees on positions valued at expiration. The model excludes interest and subscription costs.</p>
+      </div>
+    </details>
 <section class="fc-block"><h3>How position size changes returns</h3>
 <p>January 4, 2023 through December 18, 2026 · $50,000 starting equity</p>
 <p>This separate study always covers the full period. It uses the corrected full replay’s entries and exits, with a stricter limit on maximum contractual loss per trade. Each account sizes whole spreads from its own current equity, pays option fees and a $99 monthly subscription, and earns no interest on cash.</p>
