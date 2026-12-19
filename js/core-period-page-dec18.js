@@ -239,7 +239,6 @@
       document.getElementById("corePortfolioScale").addEventListener("change", () => render(currentPeriodId));
       displaySelector.addEventListener("change", () => render(currentPeriodId));
       render(initialId);
-      new ChartLibrary(document.getElementById("forwardChart"),{type:"line",data:{labels:["Start","Dec 14","Dec 15","Dec 16","Dec 17","Dec 18"],datasets:[50751.01,51176.02,51601.04].map((v,i)=>({label:["5%","7.5%","10%"][i]+" ceiling",data:[50000,49901,v,v,v,v],borderColor:["#3979db","#2f855a","#c77724"][i],pointRadius:2}))},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>balance(v)}}}}});
       periodSelector.value = initialId;
       periodSelector.addEventListener("change", () => render(periodSelector.value));
       setupSelector.addEventListener("change", () => render(currentPeriodId));
