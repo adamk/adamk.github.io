@@ -575,7 +575,20 @@
 #activity div{padding:14px;background:#f7fafc;color:#213a51}#activity dt{font-size:13px;font-weight:500}#activity dd{font-size:19px;font-weight:650;margin:0}
 #coreSlippageResearch details{margin:16px 0}#coreSlippageResearch summary{font-weight:600;cursor:pointer}
 #heat,#score,.fc-block,.research-table-wrap{max-width:100%;min-width:0}.research-table-wrap{overflow-x:auto}
-</style></head>
+</style><style>
+#coreRules{border:1px solid #cedbe6;border-radius:10px;background:#fff;color:#20354a}
+#coreRules summary{padding:15px 18px;background:#f2f6fa;border-radius:10px;color:#193f63}
+#coreRules summary:focus-visible{outline:3px solid #3979db;outline-offset:3px}
+#coreRules .rules-body{padding:0 18px 14px;font-size:15px;line-height:1.55}
+#coreRules p{margin:12px 0}
+#coreRules article{padding:16px 0;border-top:1px solid #dce5ed}
+#coreRules h4{margin:0;font-size:17px;color:#153d60}
+#coreRules dl{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr .85fr;gap:12px;margin:0}
+#coreRules dt{font-size:13px;color:#4b6278;font-weight:500}
+#coreRules dd{margin:2px 0 0;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:900px){#coreRules dl{grid-template-columns:1fr 1fr}#coreRules .rules-body{padding:0 13px 12px}}
+</style>
+</head>
 <body>
   <header class="foxchase-site-header">
     <div class="foxchase-header-wrap">
@@ -629,6 +642,23 @@
       </div>
       <p class="small" id="coreStudyPeriod" aria-live="polite">Loading the independently verified historical CORE replay…</p>
       <p class="small">The historical CORE study covers five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM. Results are modeled, not actual live-account P&amp;L.</p>
+    <details id="coreRules">
+      <summary>CORE setup rules — entries, profit targets, stops and exits</summary>
+      <div class="rules-body">
+        <p>These are the historical backtest rules. Each setup requires its matching regime (R1, R4 or R5) and uses a $3-wide SPY spread expiring that day. Times are Eastern. Signal windows use completed bars, and fills can occur later.</p>
+        <p><strong>How exits work.</strong> Targets measure the share of entry credit captured. A 2× stop triggers when the spread costs twice the original credit to close. For example, a $0.30 credit sets a $0.60 stop debit. Actual fills can differ. The time exit applies if the trade is still open on a regular session.</p>
+        <article><h4>R1 EM Bear</h4><p>Two consecutive five-minute bars must close below the lower SPX expected-move boundary mapped to SPY. Both closes must fall inside the window. Sell a call credit spread with the short strike one point above the signal close, rounded up.</p>
+          <dl><div><dt>Signal window</dt><dd>10:00–11:45 AM</dd></div><div><dt>Minimum credit</dt><dd>$0.22</dd></div><div><dt>Profit target</dt><dd>75%</dd></div><div><dt>Stop loss</dt><dd>2× credit</dd></div><div><dt>Time exit</dt><dd>3:55 PM</dd></div></dl></article>
+        <article><h4>R1 SPX Narrow</h4><p>The SPX expected move mapped to SPY must be at least 10% narrower than SPY’s own expected move. Sell a call credit spread at the mapped upper boundary, rounding the short strike up to the next whole dollar if needed.</p>
+          <dl><div><dt>Signal window</dt><dd>10:20 AM–12:30 PM</dd></div><div><dt>Minimum credit</dt><dd>$0.18</dd></div><div><dt>Profit target</dt><dd>70%</dd></div><div><dt>Stop loss</dt><dd>2× credit</dd></div><div><dt>Time exit</dt><dd>3:00 PM</dd></div></dl></article>
+        <article><h4>R4 Failed PML Reclaim</h4><p>SPY trades below the premarket low (PML), then closes back above it. Wait for two consecutive five-minute closes below PML within the window. Sell a call credit spread with the short strike one point above the confirming close, rounded up.</p>
+          <dl><div><dt>Signal window</dt><dd>10:30–11:59 AM</dd></div><div><dt>Minimum credit</dt><dd>$0.18</dd></div><div><dt>Profit target</dt><dd>No fixed target</dd></div><div><dt>Stop loss</dt><dd>2× credit</dd></div><div><dt>Time exit</dt><dd>3:55 PM</dd></div></dl></article>
+        <article><h4>R4 PML Break</h4><p>Three consecutive five-minute bars must close below the premarket low. Only the third close needs to fall inside the window. If no higher-priority signal qualifies, sell a call credit spread with the short strike one point above the confirming close, rounded up.</p>
+          <dl><div><dt>Signal window</dt><dd>10:00 AM–1:00 PM</dd></div><div><dt>Minimum credit</dt><dd>$0.18</dd></div><div><dt>Profit target</dt><dd>60%</dd></div><div><dt>Stop loss</dt><dd>2× credit</dd></div><div><dt>Time exit</dt><dd>3:00 PM</dd></div></dl></article>
+        <article><h4>R5 Late Lower EM</h4><p>A five-minute bar must close above SPY’s lower opening expected-move boundary. Round that boundary down to a whole dollar and sell a put credit spread with the short strike two points below it.</p>
+          <dl><div><dt>Signal window</dt><dd>11:00 AM–noon</dd></div><div><dt>Minimum credit</dt><dd>$0.18</dd></div><div><dt>Profit target</dt><dd>60% milestone</dd></div><div><dt>Stop loss</dt><dd>2× before runner</dd></div><div><dt>Time exit</dt><dd>3:55 PM</dd></div></dl><p><strong>Runner rule.</strong> At 60% credit capture, the model keeps the spread open when VWAP data is available. A subsequent five-minute close below volume-weighted average price (VWAP) or the time exit closes the runner. If runner data is unavailable, the regular target and stop rules apply.</p></article>
+      </div>
+    </details>
     <section aria-labelledby="corePortfolioTitle" id="corePortfolioComparison">
       <h3 id="corePortfolioTitle">Historical CORE Performance</h3>
       <p class="small" id="corePortfolioDescription">Daily cumulative modeled closed-trade equity from independently verified trade ledgers, normalized to $10,000, through December 18, 2026. These are closed-trade equity curves, not intraday mark-to-market account equity. Non-evaluable strategy dates remain visible as gaps; no strategy values are interpolated.</p>
