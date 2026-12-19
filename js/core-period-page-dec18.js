@@ -77,7 +77,7 @@
       return {months,years,values:[balance(10000),balance(last),pct(last/10000-1),pct(growth),pct(dd),ratio(mean*Math.sqrt(252)/sd),ratio(mean*Math.sqrt(252)/down),ratio(growth/Math.abs(dd)),longest+' days']};
     }
     const results=ids.map(stats);
-    document.getElementById('score').innerHTML=table(['Metric','CORE + slippage','CORE natural','SPY'],['Starting equity','Ending equity','Total return','CAGR','Max drawdown','Sharpe','Sortino','Calmar','Longest time below peak¹'].map((x,i)=>[x,...results.map(r=>r.values[i])]));
+    document.getElementById('score').innerHTML=table(['Metric','With slippage','Natural NBBO','SPY Buy & Hold'],['Starting equity','Ending equity','Total return','CAGR','Max drawdown','Sharpe','Sortino','Calmar','Longest time below peak¹'].map((x,i)=>[x,...results.map(r=>r.values[i])]));
     const {months,years}=results[ids.indexOf(key)];
     const amount=o=>o.end/o.base-1;
     function cell(o){
@@ -150,12 +150,12 @@
   }
 
   function colors() {
-    return {"SPY Buy & Hold":"#3979db","CORE — Natural NBBO":"#2f855a","CORE — Natural NBBO + $0.01 Slippage":"#c77724"};
+    return {"SPY Buy & Hold":"#3979db","Natural NBBO":"#2f855a","Natural NBBO + $0.01 Slippage":"#c77724"};
   }
   function datasets(rows) {
     const palette = colors();
     return rows.map(row => ({...row, borderColor:palette[row.label], backgroundColor:"transparent",
-      borderWidth:row.label === "CORE — Natural NBBO + $0.01 Slippage" ? 3 : 2,
+      borderWidth:row.label === "Natural NBBO + $0.01 Slippage" ? 3 : 2,
       pointRadius:0,pointHitRadius:8,tension:0,spanGaps:false}));
   }
 
@@ -208,7 +208,7 @@
 
       portfolioStatus.textContent = "SPY Buy & Hold (blue) includes dividends and stock splits. " + (view.period.id === "2023_2026" ? "SPY starts at the January 4, 2023 close because the prior close is unavailable." : "SPY starts at the close before the first session.");
       document.getElementById("corePortfolioChart").setAttribute("aria-label",
-        "Selected-period modeled closed-trade CORE Natural NBBO and CORE Natural NBBO plus $0.01 Slippage, and SPY Buy & Hold; " +
+        "Foxchase SPY 0DTE Strategy modeled closed-trade performance under Natural NBBO and Natural NBBO plus $0.01 Slippage, compared with SPY Buy & Hold. " +
         (equity ? "$10,000 equity" : "100 index") + " pre-session baseline.");
     }
 
@@ -243,9 +243,9 @@
       periodSelector.addEventListener("change", () => render(periodSelector.value));
       setupSelector.addEventListener("change", () => render(currentPeriodId));
     }).catch(() => {
-      portfolioStatus.textContent = "CORE period curves are temporarily unavailable until the payload passes validation.";
+      portfolioStatus.textContent = "Strategy curves are temporarily unavailable until the payload passes validation.";
       setText("coreDrawdownStatus", "Drawdown unavailable until the source payload passes validation.");
-      setText("coreSlippageDataStatus", "CORE period research is temporarily unavailable until all verified data passes validation.");
+      setText("coreSlippageDataStatus", "Strategy research is temporarily unavailable until all verified data passes validation.");
     });
   }
 

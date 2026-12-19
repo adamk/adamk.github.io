@@ -135,7 +135,7 @@ const CorePeriodResearch = (() => {
     const comparisonMap = Object.fromEntries(period.comparisons.map(row=>[row.id,row]));
     return {
       period, comparisonMap, labels:period.equity_curves.dates,
-      portfolioDatasets:COMPARISON_IDS.map(id => ({label:"CORE — " + DISPLAY_NAMES[id], data:period.equity_curves[id]})),
+      portfolioDatasets:COMPARISON_IDS.map(id => ({label:DISPLAY_NAMES[id], data:period.equity_curves[id]})),
       yearly:period.yearly_net_pnl, limitations:period.limitations
     };
   }

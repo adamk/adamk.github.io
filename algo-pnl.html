@@ -3,8 +3,8 @@
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZKVBZ3QJ1F"></script>
-  <script src="/js/core-period-research-dec18.js?v=976be2d158e0"></script>
-  <script src="/js/core-period-page-dec18.js?v=5a98de687fd6"></script>
+  <script src="/js/core-period-research-dec18.js?v=dc313b61bd92"></script>
+  <script src="/js/core-period-page-dec18.js?v=ed09586e4e30"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,9 +16,9 @@
   <link rel="icon" href="/foxchase-favicon.png?v=20260823" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <meta charset="UTF-8">
-  <title>Foxchase Trading Algo Research</title>
+  <title>Foxchase SPY 0DTE Strategy | Foxchase Trading</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Foxchase Trading historical strategy research. Live performance reporting is paused while execution reliability and trade reconciliation are reviewed.">
+  <meta name="description" content="Historical results for the Foxchase SPY 0DTE Strategy compared with SPY buy and hold. Live performance reporting is paused while execution reliability and trade reconciliation are reviewed.">
   <link rel="stylesheet" href="styles.css">
   <style>
     /* Keep first-paint metrics aligned with the loaded stylesheet baseline. */
@@ -618,7 +618,7 @@
     <section class="performance-hero" aria-labelledby="performance-title">
       <div>
         <p class="performance-kicker">Historical Strategy Research</p>
-        <h1 id="performance-title">Foxchase Algo Research</h1>
+        <h1 id="performance-title">Foxchase SPY 0DTE Strategy</h1>
         <p class="performance-intro">Historical, modeled research is shown separately from live trading and does not establish verified live performance.</p>
       </div>
     </section>
@@ -628,10 +628,10 @@
       <p>Live algorithm performance reporting is temporarily unavailable while execution reliability and trade reconciliation are being reviewed. Live figures require actual brokerage fills reconciled to the strategy. Paper fills and historical simulations are reported separately.</p>
     </section>
 
-<details><summary>Strategy and execution assumptions</summary>    <p class="small">CORE models intraday SPY options credit spreads. Each setup has its own entry and exit rules. A spread pairs a short option with a long option of the same type at a different strike, collecting an initial credit and defining the spread’s risk at expiration.</p>
+<details><summary>Strategy and execution assumptions</summary>    <p class="small">The strategy models intraday SPY credit spreads that expire the same day. Each setup has its own entry and exit rules. A spread pairs a short option with a long option of the same type at a different strike, collecting an initial credit and defining the spread’s risk at expiration.</p>
     <p class="small">Each starting year is a separate $10,000 simulation. Both execution models use minute-resolution quotes and the same trades and quantities. The matched-slippage model adds $0.01 of adverse execution per leg on entry and exit. The equity and drawdown charts use closed trades, so they omit fluctuations while a trade is open.</p>
 </details>    <section class="core-slippage-section" id="coreSlippageResearch" aria-labelledby="coreSlippageTitle">
-      <h3 id="coreSlippageTitle">Historical CORE Study</h3>
+      <h3 id="coreSlippageTitle">Historical Backtest</h3>
       <div class="historical-scale-control">
         <label for="corePeriodSelector">Historical backtest period</label>
         <select id="corePeriodSelector" aria-describedby="coreStudyPeriod">
@@ -640,10 +640,10 @@
           <option value="2023_2026" selected>2023–2026 (full history)</option>
         </select>
       </div>
-      <p class="small" id="coreStudyPeriod" aria-live="polite">Loading the independently verified historical CORE replay…</p>
-      <p class="small">The historical CORE study covers five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM. Results are modeled, not actual live-account P&amp;L.</p>
+      <p class="small" id="coreStudyPeriod" aria-live="polite">Loading the verified historical backtest…</p>
+      <p class="small">The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM. Results are modeled, not actual live-account P&amp;L.</p>
     <details id="coreRules">
-      <summary>CORE setup rules — entries, profit targets, stops and exits</summary>
+      <summary>Setup rules — entries, profit targets, stops and exits</summary>
       <div class="rules-body">
         <p>These are the historical backtest rules. Each setup requires its matching regime (R1, R4 or R5) and uses a $3-wide SPY spread expiring that day. Times are Eastern. Signal windows use completed bars, and fills can occur later.</p>
         <p><strong>How exits work.</strong> Targets measure the share of entry credit captured. A 2× stop triggers when the spread costs twice the original credit to close. For example, a $0.30 credit sets a $0.60 stop debit. Actual fills can differ. The time exit applies if the trade is still open on a regular session.</p>
@@ -660,7 +660,7 @@
       </div>
     </details>
     <section aria-labelledby="corePortfolioTitle" id="corePortfolioComparison">
-      <h3 id="corePortfolioTitle">Historical CORE Performance</h3>
+      <h3 id="corePortfolioTitle">Historical Performance</h3>
       <p class="small" id="corePortfolioDescription">Daily cumulative modeled closed-trade equity from independently verified trade ledgers, normalized to $10,000, through December 18, 2026. These are closed-trade equity curves, not intraday mark-to-market account equity. Non-evaluable strategy dates remain visible as gaps; no strategy values are interpolated.</p>
     <div class="core-performance-controls">
       <div class="historical-scale-control">
@@ -679,18 +679,18 @@
     </div>
       <p class="small" id="corePortfolioScaleStatus" aria-live="polite">Linear scale: equal spacing represents equal dollar changes. Use Logarithmic to compare percentage growth.</p>
       <div class="chart-box research-chart-box" style="height:390px;">
-        <canvas id="corePortfolioChart" style="height:100% !important;" aria-label="Daily cumulative closed-trade CORE Natural NBBO and Natural NBBO plus $0.01 Slippage equity curves, all starting at $10,000"></canvas>
+        <canvas id="corePortfolioChart" style="height:100% !important;" aria-label="Foxchase SPY 0DTE Strategy equity under both execution models compared with SPY Buy &amp; Hold"></canvas>
       </div>
-      <p class="small" id="corePortfolioStatus" aria-live="polite">Loading verified CORE comparison curves…</p>
+      <p class="small" id="corePortfolioStatus" aria-live="polite">Loading verified performance curves…</p>
     </section>
-<h4>CORE vs. SPY</h4><div id="score"></div>
+<h4>Foxchase SPY 0DTE Strategy vs. SPY Buy &amp; Hold</h4><div id="score"></div>
 <details class="small"><summary>How to read the comparison</summary>
-<p>Sharpe and Sortino use daily returns with 252 sessions per year and a zero risk-free rate and target. Sortino uses downside deviation across all included returns. Both use the same consecutive closes for each series, excluding the first session and intervals touching a CORE gap. Flat sessions count. Calmar divides CAGR by absolute maximum drawdown.</p>
-<p>¹ Calendar days from a peak to recovery or the last observation for an open drawdown. Daily closes can miss intraday losses. SPY includes dividends. CORE excludes interest on cash. The 2023 SPY series begins at the first close, while CORE includes the first trading session.</p></details>    <section aria-labelledby="coreDrawdownTitle">
-      <h3 id="coreDrawdownTitle">Historical CORE Drawdown</h3>
-      <p class="small">SPY Buy &amp; Hold (blue), Natural NBBO (green) and Natural NBBO + $0.01 Slippage (orange): percentage below each strategy's running peak, starting from the selected period's $10,000 pre-session seed. Zero marks an equity high. Modeled daily closed-trade equity, not intraday mark-to-market drawdown or actual live-account equity. Missing CORE sessions remain gaps; the last validated peak carries across them.</p>
+<p>Sharpe and Sortino use daily returns with 252 sessions per year and a zero risk-free rate and target. Sortino uses downside deviation across all included returns. Both use the same consecutive closes for each series, excluding the first session and intervals touching a gap in the strategy data. Flat sessions count. Calmar divides CAGR by absolute maximum drawdown.</p>
+<p>¹ Calendar days from a peak to recovery or the last observation for an open drawdown. Daily closes can miss intraday losses. SPY includes dividends. The strategy earns no modeled interest on cash. The 2023 SPY series begins at the first close, while the strategy includes the first trading session.</p></details>    <section aria-labelledby="coreDrawdownTitle">
+      <h3 id="coreDrawdownTitle">Historical Drawdown</h3>
+      <p class="small">SPY Buy &amp; Hold (blue), Natural NBBO (green) and Natural NBBO + $0.01 Slippage (orange): percentage below each strategy's running peak, starting from the selected period's $10,000 pre-session seed. Zero marks an equity high. Modeled daily closed-trade equity, not intraday mark-to-market drawdown or actual live-account equity. Missing strategy sessions remain gaps. The last validated peak carries across them.</p>
       <div class="chart-box research-chart-box" style="height:300px;">
-        <canvas id="coreDrawdownChart" style="height:100% !important;" aria-label="Selected-period daily closed-trade percentage drawdown for SPY, CORE Natural NBBO and CORE Natural NBBO plus $0.01 Slippage"></canvas>
+        <canvas id="coreDrawdownChart" style="height:100% !important;" aria-label="Selected-period daily closed-trade percentage drawdown for SPY, Natural NBBO and Natural NBBO plus $0.01 Slippage"></canvas>
       </div>
       <p class="small" id="coreDrawdownStatus" aria-live="polite"></p>
     </section>
@@ -704,7 +704,7 @@
 <h4>Monthly returns</h4><div id="heat"></div>
 <p class="small">Green indicates gains, red indicates losses and gray indicates flat months. * A session was excluded. Returns use available closed trades. December 2026 runs through the 18th.</p>
 <h4>Trading activity and risk</h4><dl id="activity"></dl><p class="small">Return on risk averages each trade’s net P&amp;L divided by its maximum contractual loss at entry. Monthly statistics include inactive and partial months.</p>      <h4>Per-setup results</h4>
-      <div class="research-table-wrap" role="region" aria-label="CORE per-setup historical performance" tabindex="0">
+      <div class="research-table-wrap" role="region" aria-label="Historical performance by setup" tabindex="0">
         <table class="research-table">
           <caption class="visually-hidden">Historical modeled per-setup results for the selected period and execution comparison</caption>
           <thead><tr><th scope="col">Setup</th><th scope="col">Trades</th><th scope="col">Win rate</th><th scope="col">Gross P&amp;L</th><th scope="col">Net P&amp;L</th><th scope="col">Net profit factor</th><th scope="col">Net expectancy / trade</th><th scope="col">Maximum drawdown</th><th scope="col">95% session-cluster expectancy interval</th></tr></thead>
@@ -714,12 +714,12 @@
       <h4>Annual net P&amp;L and return</h4>
       <div class="research-table-wrap" role="region" aria-label="Yearly net P and L for the two execution comparisons" tabindex="0">
         <table class="research-table">
-          <caption class="visually-hidden">Yearly CORE replay net P&amp;L for the selected period under both execution comparisons</caption>
+          <caption class="visually-hidden">Yearly modeled net P&amp;L for the selected period under both execution comparisons</caption>
           <thead><tr><th scope="col">Period</th><th scope="col">Natural NBBO</th><th scope="col">Natural NBBO + $0.01 Slippage</th></tr></thead>
           <tbody id="coreYearlyTableBody"></tbody>
         </table>
       </div>
-<details><summary>Execution details and costs</summary>      <div class="research-metrics core-comparison-grid" aria-label="Two historical CORE execution comparisons">
+<details><summary>Execution details and costs</summary>      <div class="research-metrics core-comparison-grid" aria-label="Two historical execution comparisons">
         <article class="research-card core-comparison-card core-comparison-card-primary" id="coreComparisonSlippage" aria-label="Natural NBBO plus $0.01 slippage, default highlighted comparison">
           <h4>Natural NBBO + $0.01 Slippage</h4>
           <p class="research-detail"><strong>Default highlighted comparison.</strong> Applies $0.01 adverse slippage per option leg per side to the same trades and contract quantities as Natural NBBO. Trade selection is unchanged; later position resizing and order eligibility are not replayed.</p>

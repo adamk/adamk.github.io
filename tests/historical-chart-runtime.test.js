@@ -156,7 +156,7 @@ test("public page omits third-comparison/archive and EX presentation",()=>{
   assert.match(page,/Natural NBBO \+ \$0\.01 Slippage/);
   assert.doesNotMatch(page,/selectedExResearch|Selected EX research|selected-ex-research\.js|selected-ex-section|selectedEx[A-Z]/);
   assert.match(page,/Live Performance Reporting Paused/);
-  assert.ok(page.includes("The historical CORE study covers five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
+  assert.ok(page.includes("The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
   assert.match(page,/CorePeriodPage\.initialize\(\)/);
 });
 
@@ -209,8 +209,8 @@ test("drawdown includes initial loss, carries peak through gaps, and ignores fut
 
 test("page has one performance display/scale and separate drawdown without duplicated benchmark canvas",()=>{
   const page=text("algo-pnl.html");
-  assert.match(page,/>Historical CORE Performance</);
-  assert.match(page,/>Historical CORE Drawdown</);
+  assert.match(page,/>Historical Performance</);
+  assert.match(page,/>Historical Drawdown</);
   assert.doesNotMatch(page,/id="coreBenchmark(?:Chart|Scale)"|Historical CORE equity curves/);
   assert.equal((page.match(/id="corePerformanceDisplay"/g)||[]).length,1);
   assert.equal((page.match(/id="corePortfolioScale"/g)||[]).length,1);

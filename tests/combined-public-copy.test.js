@@ -11,9 +11,20 @@ test("obsolete combined CORE+EX archive is absent from public page and runtime",
   assert.match(text("js/core-period-page-dec18.js"),/core-dec18\.json/);
 });
 
-test("CORE-only page keeps concise production-status and modeled-P&L disclosure",()=>{
+test("SPY 0DTE strategy page identifies the five modeled setups and preserves the live disclosure",()=>{
   const page=text("algo-pnl.html");
-  assert.ok(page.includes("The historical CORE study covers five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
+  assert.match(page,/<h1 id="performance-title">Foxchase SPY 0DTE Strategy<\/h1>/);
+  assert.doesNotMatch(page,/\bCORE\b/);
+  assert.doesNotMatch(text("js/core-period-page-dec18.js"),/\bCORE\b/);
+  const api=require("../js/core-period-research-dec18.js");
+  const data=api.validatePayload(read("data/core-dec18.json"));
+  for(const period of data.periods) {
+    const view=api.periodView(data,period.id);
+    for(const series of [api.performanceDatasets(view,"equity"),api.drawdownDatasets(view)]) {
+      assert.deepEqual(series.map(row=>row.label),["Natural NBBO","Natural NBBO + $0.01 Slippage","SPY Buy & Hold"]);
+    }
+  }
+  assert.ok(page.includes("The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
   assert.match(page,/Results are modeled, not actual live-account P&amp;L/);
   assert.doesNotMatch(page,/enabled in production/i);
   assert.match(page,/Live Performance Reporting Paused/);
