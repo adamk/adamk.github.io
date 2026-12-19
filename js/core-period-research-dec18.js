@@ -119,7 +119,7 @@ const CorePeriodResearch = (() => {
           Math.abs(setupRows.reduce((sum,row)=>sum+row.net_pnl,0)-metrics.get(id).net_pnl)<=0.011,
         "period_setup_reconciliation_failed");
       }
-      assert(Array.isArray(period.limitations) && period.limitations.some(row=>row.includes("R5VWAPB") && row.includes("enabled in production")) &&
+      assert(Array.isArray(period.limitations) && period.limitations.some(row=>row.includes("historical study excludes R5 VWAP bearish persistence (R5VWAPB)")) &&
         period.limitations.some(row=>row.includes("same historical trades and contract quantities") &&
           row.includes("does not simulate how lower equity could change later position sizing")),
       "period_disclosure_missing");

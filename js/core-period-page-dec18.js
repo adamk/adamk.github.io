@@ -38,10 +38,10 @@
   }
 
   async function fetchPayload() {
-    const response = await fetch("/data/core-dec18.json?v=22a3706cb2e5");
+    const response = await fetch("/data/core-dec18.json?v=b8d25bc7d5da");
     if (!response.ok) throw new Error("period_source_unavailable");
     const body = await response.text();
-    const expected = "22a3706cb2e5d64322d4d2acf428439391b7bd08520969732b227a93ac35ec8b";
+    const expected = "b8d25bc7d5da84b8db6ac3ebecced7cb260a028256e86551459a95bdda42446f";
     if (!/^[a-f0-9]{64}$/.test(expected) || !root.crypto?.subtle || typeof TextEncoder === "undefined") {
       throw new Error("period_source_hash_unavailable");
     }

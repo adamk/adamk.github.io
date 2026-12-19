@@ -156,7 +156,7 @@ test("public page omits third-comparison/archive and EX presentation",()=>{
   assert.match(page,/Natural NBBO \+ \$0\.01 Slippage/);
   assert.doesNotMatch(page,/selectedExResearch|Selected EX research|selected-ex-research\.js|selected-ex-section|selectedEx[A-Z]/);
   assert.match(page,/Live Performance Reporting Paused/);
-  assert.match(page,/R5VWAPB is excluded from this hypothetical CORE study but remains enabled in production/);
+  assert.ok(page.includes("The historical CORE study covers five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
   assert.match(page,/CorePeriodPage\.initialize\(\)/);
 });
 

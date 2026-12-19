@@ -13,9 +13,9 @@ test("obsolete combined CORE+EX archive is absent from public page and runtime",
 
 test("CORE-only page keeps concise production-status and modeled-P&L disclosure",()=>{
   const page=text("algo-pnl.html");
-  assert.match(page,/R5VWAPB is excluded from this hypothetical CORE study but remains enabled in production/);
+  assert.ok(page.includes("The historical CORE study covers five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
   assert.match(page,/Results are modeled, not actual live-account P&amp;L/);
-  assert.match(page,/R5VWAPB is excluded from this hypothetical CORE study but remains enabled in production/);
+  assert.doesNotMatch(page,/enabled in production/i);
   assert.match(page,/Live Performance Reporting Paused/);
   assert.match(page,/Live algorithm performance reporting is temporarily unavailable while execution reliability and trade reconciliation are being reviewed/);
 });
