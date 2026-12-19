@@ -3,8 +3,8 @@
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZKVBZ3QJ1F"></script>
-  <script src="/js/core-period-research-dec18.js?v=dc313b61bd92"></script>
-  <script src="/js/core-period-page-dec18.js?v=ed09586e4e30"></script>
+  <script src="/js/core-period-research-dec19.js?v=26e0c7d38b85"></script>
+  <script src="/js/core-period-page-dec19.js?v=8b943320d0eb"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -576,6 +576,15 @@
 #coreSlippageResearch details{margin:16px 0}#coreSlippageResearch summary{font-weight:600;cursor:pointer}
 #heat,#score,.fc-block,.research-table-wrap{max-width:100%;min-width:0}.research-table-wrap{overflow-x:auto}
 </style><style>
+.replay-summary{margin:16px 0 18px;background:#fff8f1;color:#152e44;border-left:4px solid #bb590d;padding:16px 20px;border-radius:0 8px 8px 0}
+.replay-summary h4{color:#803809;font-size:16px;font-weight:700;margin:0 0 10px}
+.replay-summary dl{display:grid;grid-template-columns:1.1fr 1.1fr .7fr 1fr;gap:12px;margin:0}
+.replay-summary dt{font-size:13px;color:#574e45;font-weight:500}
+.replay-summary dd{font-size:clamp(19px,2.2vw,25px);font-weight:650;letter-spacing:-.02em;margin:1px 0 0;font-variant-numeric:tabular-nums}
+#score .fc-table tr>*:nth-child(2){background:#fff8f1;color:#743308;font-weight:650}
+#replayRevision p,#slippageSensitivity p{max-width:84ch;line-height:1.55;margin:.55rem 0}
+#coreSlippageResearch select{max-width:100%}
+@media(max-width:720px){.replay-summary dl{grid-template-columns:1fr 1fr}.replay-summary{padding:14px}.replay-summary dd{font-size:20px}}
 #coreRules{border:1px solid #cedbe6;border-radius:10px;background:#fff;color:#20354a}
 #coreRules summary{padding:15px 18px;background:#f2f6fa;border-radius:10px;color:#193f63}
 #coreRules summary:focus-visible{outline:3px solid #3979db;outline-offset:3px}
@@ -629,9 +638,11 @@
     </section>
 
 <details><summary>Strategy and execution assumptions</summary>    <p class="small">The strategy models intraday SPY credit spreads that expire the same day. Each setup has its own entry and exit rules. A spread pairs a short option with a long option of the same type at a different strike, collecting an initial credit and defining the spread’s risk at expiration.</p>
-    <p class="small">Each starting year is a separate $10,000 simulation. Both execution models use minute-resolution quotes and the same trades and quantities. The matched-slippage model adds $0.01 of adverse execution per leg on entry and exit. The equity and drawdown charts use closed trades, so they omit fluctuations while a trade is open.</p>
+    <p class="small">Each period starts with $10,000. Both models use minute quotes and estimated option fees. Position size targets 15% of current equity based on the spread midpoint before execution, rounded down to whole spreads. Actual modeled risk can exceed that target. No interest or subscription fee is included in the $10,000 study.</p>
+    <p class="small">Natural NBBO sells at the bid and buys at the ask. The full replay worsens each modeled fill by $0.01 per option leg at entry and exit, with a zero floor on sales. A fill must still meet the minimum entry credit. The filled credit determines stops and profit targets. Subsequent trades use the updated account balance.</p>
 </details>    <section class="core-slippage-section" id="coreSlippageResearch" aria-labelledby="coreSlippageTitle">
       <h3 id="coreSlippageTitle">Historical Backtest</h3>
+      <p>The primary result is an execution stress test. The full replay lets slippage change which trades qualify, when they exit and how many spreads the account can trade next.</p>
       <div class="historical-scale-control">
         <label for="corePeriodSelector">Historical backtest period</label>
         <select id="corePeriodSelector" aria-describedby="coreStudyPeriod">
@@ -642,11 +653,25 @@
       </div>
       <p class="small" id="coreStudyPeriod" aria-live="polite">Loading the verified historical backtest…</p>
       <p class="small">The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM. Results are modeled, not actual live-account P&amp;L.</p>
+      <div class="replay-summary" aria-labelledby="replaySummaryTitle">
+        <h4 id="replaySummaryTitle">Full replay with modeled slippage and fees</h4>
+        <dl>
+          <div><dt>Ending equity</dt><dd id="summaryEquity">—</dd></div>
+          <div><dt>Net P&amp;L</dt><dd id="summaryNet">—</dd></div>
+          <div><dt>Trades</dt><dd id="summaryTrades">—</dd></div>
+          <div><dt>Max drawdown</dt><dd id="summaryDrawdown">—</dd></div>
+        </dl>
+      </div>
+      <details class="small" id="replayRevision">
+        <summary>December 19, 2026 update — why the backtest changed</summary>
+        <p>The previous chart applied slippage after selecting and sizing the trades. The new primary model recalculates entries, stops, targets and subsequent position sizes as it goes. We also corrected a time-zone error that could cause the R5 Late Lower EM setup to exit using its regular profit target after reaching the runner milestone.</p>
+        <p>For the full January 2023 to December 18, 2026 period, the earlier matched estimate ended at $41,439.15 across 183 trades. The corrected full replay ended at $23,497.08 across 174 trades. Both start at $10,000 and use the same $3 spread width. The difference includes changes to trading decisions and compounding.</p>
+      </details>
     <details id="coreRules">
       <summary>Setup rules — entries, profit targets, stops and exits</summary>
       <div class="rules-body">
         <p>These are the historical backtest rules. Each setup requires its matching regime (R1, R4 or R5) and uses a $3-wide SPY spread expiring that day. Times are Eastern. Signal windows use completed bars, and fills can occur later.</p>
-        <p><strong>How exits work.</strong> Targets measure the share of entry credit captured. A 2× stop triggers when the spread costs twice the original credit to close. For example, a $0.30 credit sets a $0.60 stop debit. Actual fills can differ. The time exit applies if the trade is still open on a regular session.</p>
+        <p><strong>How exits work.</strong> Targets measure the share of entry credit captured. A 2× stop triggers when the spread costs twice the filled entry credit to close. For example, a $0.30 credit sets a $0.60 stop debit. Actual fills can differ. The time exit applies if the trade is still open on a regular session.</p>
         <article><h4>R1 EM Bear</h4><p>Two consecutive five-minute bars must close below the lower SPX expected-move boundary mapped to SPY. Both closes must fall inside the window. Sell a call credit spread with the short strike one point above the signal close, rounded up.</p>
           <dl><div><dt>Signal window</dt><dd>10:00–11:45 AM</dd></div><div><dt>Minimum credit</dt><dd>$0.22</dd></div><div><dt>Profit target</dt><dd>75%</dd></div><div><dt>Stop loss</dt><dd>2× credit</dd></div><div><dt>Time exit</dt><dd>3:55 PM</dd></div></dl></article>
         <article><h4>R1 SPX Narrow</h4><p>The SPX expected move mapped to SPY must be at least 10% narrower than SPY’s own expected move. Sell a call credit spread at the mapped upper boundary, rounding the short strike up to the next whole dollar if needed.</p>
@@ -661,13 +686,13 @@
     </details>
     <section aria-labelledby="corePortfolioTitle" id="corePortfolioComparison">
       <h3 id="corePortfolioTitle">Historical Performance</h3>
-      <p class="small" id="corePortfolioDescription">Daily cumulative modeled closed-trade equity from independently verified trade ledgers, normalized to $10,000, through December 18, 2026. These are closed-trade equity curves, not intraday mark-to-market account equity. Non-evaluable strategy dates remain visible as gaps; no strategy values are interpolated.</p>
+      <p class="small" id="corePortfolioDescription">Both strategies start with $10,000. Equity reflects closed trades only. Excluded sessions appear as gaps.</p>
     <div class="core-performance-controls">
       <div class="historical-scale-control">
         <label for="corePerformanceDisplay">Display</label>
         <select id="corePerformanceDisplay">
           <option value="index">Index (100 baseline)</option>
-          <option value="equity">Equity ($10,000 baseline)</option>
+          <option value="equity" selected>Equity ($10,000 baseline)</option>
         </select>
       </div>
       <div class="historical-scale-control">
@@ -677,27 +702,32 @@
         </select>
       </div>
     </div>
-      <p class="small" id="corePortfolioScaleStatus" aria-live="polite">Linear scale: equal spacing represents equal dollar changes. Use Logarithmic to compare percentage growth.</p>
+      <p class="small" id="corePortfolioScaleStatus" aria-live="polite">On a linear scale, equal distances represent equal dollar changes.</p>
       <div class="chart-box research-chart-box" style="height:390px;">
         <canvas id="corePortfolioChart" style="height:100% !important;" aria-label="Foxchase SPY 0DTE Strategy equity under both execution models compared with SPY Buy &amp; Hold"></canvas>
       </div>
       <p class="small" id="corePortfolioStatus" aria-live="polite">Loading verified performance curves…</p>
     </section>
 <h4>Foxchase SPY 0DTE Strategy vs. SPY Buy &amp; Hold</h4><div id="score"></div>
+<details class="small" id="slippageSensitivity">
+  <summary>What if we keep the original trades and only change the fills?</summary>
+  <p id="matchedSensitivity" aria-live="polite">Loading matched repricing…</p>
+  <p>This comparison isolates the fill cost by keeping the corrected Natural NBBO entries, exits and quantities. Some repriced entries can fall below the setup’s minimum credit and some quantities can exceed what the lower balance would allow. The full replay checks those decisions again.</p>
+</details>
 <details class="small"><summary>How to read the comparison</summary>
 <p>Sharpe and Sortino use daily returns with 252 sessions per year and a zero risk-free rate and target. Sortino uses downside deviation across all included returns. Both use the same consecutive closes for each series, excluding the first session and intervals touching a gap in the strategy data. Flat sessions count. Calmar divides CAGR by absolute maximum drawdown.</p>
 <p>¹ Calendar days from a peak to recovery or the last observation for an open drawdown. Daily closes can miss intraday losses. SPY includes dividends. The strategy earns no modeled interest on cash. The 2023 SPY series begins at the first close, while the strategy includes the first trading session.</p></details>    <section aria-labelledby="coreDrawdownTitle">
       <h3 id="coreDrawdownTitle">Historical Drawdown</h3>
-      <p class="small">SPY Buy &amp; Hold (blue), Natural NBBO (green) and Natural NBBO + $0.01 Slippage (orange): percentage below each strategy's running peak, starting from the selected period's $10,000 pre-session seed. Zero marks an equity high. Modeled daily closed-trade equity, not intraday mark-to-market drawdown or actual live-account equity. Missing strategy sessions remain gaps. The last validated peak carries across them.</p>
+      <p class="small">Each line shows the percentage below its previous peak. Zero marks a new high or a return to the peak. The full replay is orange, Natural NBBO is green and SPY is blue. Strategy drawdown uses closed trades and can miss larger intraday losses. The last peak carries across excluded sessions.</p>
       <div class="chart-box research-chart-box" style="height:300px;">
-        <canvas id="coreDrawdownChart" style="height:100% !important;" aria-label="Selected-period daily closed-trade percentage drawdown for SPY, Natural NBBO and Natural NBBO plus $0.01 Slippage"></canvas>
+        <canvas id="coreDrawdownChart" style="height:100% !important;" aria-label="Selected-period daily closed-trade percentage drawdown for SPY, Natural NBBO and the full slippage replay"></canvas>
       </div>
       <p class="small" id="coreDrawdownStatus" aria-live="polite"></p>
     </section>
       <div class="historical-scale-control">
         <label for="coreSetupComparison">Execution model for monthly, activity and setup results</label>
         <select id="coreSetupComparison">
-          <option value="natural_nbbo_plus_slippage" selected>Natural NBBO + $0.01 Slippage</option>
+          <option value="full_slippage_replay" selected>Full replay + $0.01 slippage</option>
           <option value="natural_nbbo">Natural NBBO</option>
         </select>
       </div>
@@ -715,14 +745,14 @@
       <div class="research-table-wrap" role="region" aria-label="Yearly net P and L for the two execution comparisons" tabindex="0">
         <table class="research-table">
           <caption class="visually-hidden">Yearly modeled net P&amp;L for the selected period under both execution comparisons</caption>
-          <thead><tr><th scope="col">Period</th><th scope="col">Natural NBBO</th><th scope="col">Natural NBBO + $0.01 Slippage</th></tr></thead>
+          <thead><tr><th scope="col">Period</th><th scope="col">Natural NBBO</th><th scope="col">Full replay + $0.01 slippage</th></tr></thead>
           <tbody id="coreYearlyTableBody"></tbody>
         </table>
       </div>
 <details><summary>Execution details and costs</summary>      <div class="research-metrics core-comparison-grid" aria-label="Two historical execution comparisons">
-        <article class="research-card core-comparison-card core-comparison-card-primary" id="coreComparisonSlippage" aria-label="Natural NBBO plus $0.01 slippage, default highlighted comparison">
-          <h4>Natural NBBO + $0.01 Slippage</h4>
-          <p class="research-detail"><strong>Default highlighted comparison.</strong> Applies $0.01 adverse slippage per option leg per side to the same trades and contract quantities as Natural NBBO. Trade selection is unchanged; later position resizing and order eligibility are not replayed.</p>
+        <article class="research-card core-comparison-card core-comparison-card-primary" id="coreComparisonSlippage" aria-label="Full replay with one cent of slippage per leg">
+          <h4>Full replay + $0.01 slippage</h4>
+          <p class="research-detail">The full replay uses the filled credit for exit thresholds and recalculates each position size from current modeled equity. Slippage and fees are costs already reflected in net P&amp;L.</p>
           <dl class="core-comparison-stats">
             <div><dt>Eligible sessions</dt><dd id="coreComparisonSlippageEligibleSessions">—</dd></div>
             <div><dt>Trades</dt><dd id="coreComparisonSlippageTrades">—</dd></div>
@@ -742,7 +772,7 @@
         </article>
         <article class="research-card core-comparison-card" id="coreComparisonNatural" aria-label="Natural NBBO comparison">
           <h4>Natural NBBO</h4>
-          <p class="research-detail">Short legs sell at bid and long legs buy at ask; closes use the opposite quote sides. Estimated regulatory and clearing fees apply. NBBO quotes do not guarantee a fill.</p>
+          <p class="research-detail">Short legs sell at the bid and long legs buy at the ask. Closing trades use the opposite quote sides. Estimated regulatory and clearing fees apply. NBBO quotes do not guarantee a fill.</p>
           <dl class="core-comparison-stats">
             <div><dt>Eligible sessions</dt><dd id="coreComparisonNaturalEligibleSessions">—</dd></div>
             <div><dt>Trades</dt><dd id="coreComparisonNaturalTrades">—</dd></div>
@@ -761,19 +791,19 @@
           </dl>
         </article>
       </div>
-      <p class="small core-slippage-note"><strong>Slippage uncertainty:</strong> the selected comparison’s 95% session-cluster expectancy interval is <span id="coreStudySlippageInterval">—</span> per trade. Interpret it with the selected period and sample size; a positive point estimate alone does not establish a reliable edge.</p>
+      <p class="small core-slippage-note">The full replay’s 95% session-cluster interval for net expectancy is <span id="coreStudySlippageInterval">—</span> per trade. It reflects historical sampling uncertainty. Future execution and results may differ.</p>
       <details class="small" id="alpacaFeeMethodology"><summary>Modeled Alpaca SPY options fees and execution limits</summary>
         <p>Alpaca's published schedule generally lists $0 commissions for qualifying standard retail ETF-option flow, while pass-through regulatory and clearing fees still apply. The actual account classification, routing, partner terms and historical fee statements were not inspected. The historical model applies dated SEC and FINRA rates and uses the nearest retained Alpaca ORF/OCC/CAT schedule snapshot as an explicitly labeled retrospective approximation when an exact dated schedule is unavailable. Each fee type is aggregated by account and day and rounded up to cents.</p>
-        <p>Natural NBBO uses historical bid/ask leg quotes. Natural NBBO + $0.01 Slippage applies additional adverse slippage to the same historical trades and contract quantities; it changes execution prices, not trade selection. It does not simulate how lower equity could change later position sizing or order eligibility, and it is not a full live broker execution simulation. Modeled fees and slippage are not actual brokerage charges or executions. Historical quote prices do not guarantee complex-order fills, capacity or queue priority. This retrospective study does not establish a prospective trading edge.</p>
-        <p>Sources: <a href="https://files.alpaca.markets/disclosures/BrokFeeSched.pdf">Alpaca Brokerage Fee Schedule</a>, <a href="https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2">SEC fee rates</a>, the <a href="https://www.finra.org/sites/default/files/2024-11/sr-finra-2024-019.pdf">FINRA fee schedule</a>, and the <a href="https://www.sec.gov/files/rules/sro/finra/2026/34-106409.pdf">fourth-quarter TAF pause</a>.</p>
+        <p>Both models use historical bid and ask quotes for each leg. The full replay checks the natural closing quote against the exit trigger before applying exit slippage. Minute quotes cannot establish actual complex-order fills, queue priority or available size. Order replacements and partial fills are omitted. The study retains a negative quoted closing debit on July 30, 2025 for comparability. This quote does not establish that the spread could have closed for a credit.</p>
+        <p>Sources include the <a href="https://files.alpaca.markets/disclosures/BrokFeeSched.pdf">Alpaca Brokerage Fee Schedule</a>, <a href="https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2">SEC fee rates</a>, the <a href="https://www.finra.org/sites/default/files/2024-11/sr-finra-2024-019.pdf">FINRA fee schedule</a>, and the <a href="https://www.sec.gov/files/rules/sro/finra/2026/34-106409.pdf">fourth-quarter TAF pause</a>.</p>
       </details>
 </details><details><summary>Coverage and exclusions</summary>      <ul class="small" id="corePeriodLimitations"></ul>
 </details>      <p class="small" id="coreSlippageDataStatus" aria-live="polite"></p>
     </section>
 <section class="fc-block"><h3>How position size changes returns</h3>
 <p>January 4, 2023 through December 18, 2026 · $50,000 starting equity</p>
-<p>Each simulation sizes whole spreads using current account equity and caps maximum contractual loss per trade. All include adverse fills, option fees and a $99 monthly account debit. No cash interest is assumed. These simulations use different sizing from the $10,000 study above.</p>
-<div class="research-table-wrap"><table class="research-table fc-table"><thead><tr><th>Risk ceiling</th><th>Ending equity</th><th>Return</th><th>CAGR</th><th>Max drawdown</th><th>Longest recovery</th></tr></thead><tbody><tr><th>5%</th><td>$67,734.96</td><td>35.47%</td><td>7.98%</td><td>-9.94%</td><td>790 days</td></tr><tr><th>7.5%</th><td>$82,551.38</td><td>65.10%</td><td>13.52%</td><td>-13.03%</td><td>771 days</td></tr><tr><th>10%</th><td>$100,517.63</td><td>101.04%</td><td>19.32%</td><td>-16.37%</td><td>771 days</td></tr></tbody></table></div><p class="small">SPY Buy &amp; Hold returned 99.38% from the January 4 close. The risk ceiling applies to a single trade. Losses across trades can exceed that ceiling.</p></section>
+<p>This separate study always covers the full period. It uses the corrected full replay’s entries and exits, with a stricter limit on maximum contractual loss per trade. Each account sizes whole spreads from its own current equity, pays option fees and a $99 monthly subscription, and earns no interest on cash.</p>
+<div class="research-table-wrap"><table class="research-table fc-table"><thead><tr><th>Risk ceiling</th><th>Ending equity</th><th>Return</th><th>CAGR</th><th>Max drawdown</th><th>Longest recovery</th></tr></thead><tbody><tr><th>5%</th><td>$60,781.59</td><td>21.56%</td><td>5.06%</td><td>−10.26%</td><td>1,062 days</td></tr><tr><th>7.5%</th><td>$71,267.31</td><td>42.53%</td><td>9.38%</td><td>−13.44%</td><td>1,030 days</td></tr><tr><th>10%</th><td>$81,891.62</td><td>63.78%</td><td>13.29%</td><td>−17.10%</td><td>1,030 days</td></tr></tbody></table></div><p class="small">SPY Buy &amp; Hold returned 99.38% from the January 4, 2023 close, ahead of all three sizing models. The risk ceiling applies to a single trade. Losses across trades can exceed that ceiling.</p></section>
 
   </div>
 

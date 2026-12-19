@@ -153,7 +153,7 @@ test("public page omits third-comparison/archive and EX presentation",()=>{
   assert.doesNotMatch(page,/Archived Research|archivedCombinedResearch|\+924\.14%|loadHistoricalComparison|Scenario [ABC]/);
   assert.doesNotMatch(page,/scenario_[abc]|Scenario [ABC]/i);
   assert.doesNotMatch(json,/scenario_[abc]|Scenario [ABC]|full[_ -]live[_ -]sequence/i);
-  assert.match(page,/Natural NBBO \+ \$0\.01 Slippage/);
+  assert.match(page,/Full replay \+ \$0\.01 slippage/);
   assert.doesNotMatch(page,/selectedExResearch|Selected EX research|selected-ex-research\.js|selected-ex-section|selectedEx[A-Z]/);
   assert.match(page,/Live Performance Reporting Paused/);
   assert.ok(page.includes("The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));

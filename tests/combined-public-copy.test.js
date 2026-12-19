@@ -7,21 +7,21 @@ test("obsolete combined CORE+EX archive is absent from public page and runtime",
   assert.doesNotMatch(page,/Archived Research|archivedCombinedResearch|\+924\.14%|Foxchase Combined|Multi-Day/);
   assert.doesNotMatch(page,/historical_comparison_20261013|combined_research_20261003|multiday_research_20261003/);
   assert.doesNotMatch(page,/loadHistoricalComparison|algo-pnl-research-integrity\.js/);
-  assert.match(page,/core-period-page-dec18\.js/);
-  assert.match(text("js/core-period-page-dec18.js"),/core-dec18\.json/);
+  assert.match(page,/core-period-page-dec19\.js/);
+  assert.match(text("js/core-period-page-dec19.js"),/core-dec19\.json/);
 });
 
 test("SPY 0DTE strategy page identifies the five modeled setups and preserves the live disclosure",()=>{
   const page=text("algo-pnl.html");
   assert.match(page,/<h1 id="performance-title">Foxchase SPY 0DTE Strategy<\/h1>/);
   assert.doesNotMatch(page,/\bCORE\b/);
-  assert.doesNotMatch(text("js/core-period-page-dec18.js"),/\bCORE\b/);
-  const api=require("../js/core-period-research-dec18.js");
-  const data=api.validatePayload(read("data/core-dec18.json"));
+  assert.doesNotMatch(text("js/core-period-page-dec19.js"),/\bCORE\b/);
+  const api=require("../js/core-period-research-dec19.js");
+  const data=api.validatePayload(read("data/core-dec19.json"));
   for(const period of data.periods) {
     const view=api.periodView(data,period.id);
     for(const series of [api.performanceDatasets(view,"equity"),api.drawdownDatasets(view)]) {
-      assert.deepEqual(series.map(row=>row.label),["Natural NBBO","Natural NBBO + $0.01 Slippage","SPY Buy & Hold"]);
+      assert.deepEqual(series.map(row=>row.label),["Natural NBBO","Full replay + $0.01 slippage","SPY Buy & Hold"]);
     }
   }
   assert.ok(page.includes("The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
