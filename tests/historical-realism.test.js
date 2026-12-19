@@ -13,8 +13,8 @@ test("public CORE page no longer loads the obsolete combined comparison datasets
   const page=text("algo-pnl.html");
   for(const name of ["historical_comparison_20261013.json","combined_research_20261003.json","multiday_research_20261003.json"])
     assert.equal(page.includes(name),false,name);
-  assert.match(page,/core-period-page-20261218-spy\.js/);
-  assert.match(text("js/core-period-page-20261218-spy.js"),/core-strategy-20261218-spy\.json/);
+  assert.match(page,/core-period-page-dec18\.js/);
+  assert.match(text("js/core-period-page-dec18.js"),/core-dec18\.json/);
   assert.doesNotMatch(page,/coreBenchmarkSelection/);
   assert.match(page,/corePortfolioChart/);
   assert.match(page,/Natural NBBO \+ \$0\.01 Slippage/);
@@ -22,10 +22,10 @@ test("public CORE page no longer loads the obsolete combined comparison datasets
 });
 
 test("December strategy release reconciles each portfolio and keeps the September gap",()=>{
-  const core=require("../js/core-period-research-20261218-spy.js");
-  const payload=core.validatePayload(read("data/core-strategy-20261218-spy.json"));
+  const core=require("../js/core-period-research-dec18.js");
+  const payload=core.validatePayload(read("data/core-dec18.json"));
   const trades={"2023_2026":183,"2024_2026":148,"2025_2026":111};
-  assert.equal(payload.default_period,"2024_2026");
+  assert.equal(payload.default_period,"2023_2026");
   for(const period of payload.periods){
     const view=core.periodView(payload,period.id);
     assert.deepEqual(period.setups.map(row=>row.label),[
@@ -38,7 +38,7 @@ test("December strategy release reconciles each portfolio and keeps the Septembe
     assert.equal(spy.label,"SPY Buy & Hold");
     assert.deepEqual(spy.data,curves.spy);
     assert.equal(core.performanceDatasets(view,"index")[2].data.at(-1),100*curves.spy.at(-1)/10000);
-    assert.equal(core.drawdownDatasets(view).length,2);
+    assert.equal(core.drawdownDatasets(view).length,3); assert.deepEqual(core.drawdownDatasets(view)[2].data,core.closedTradeDrawdown(curves.spy,10000));assert.equal(period.activity.natural_nbbo.length,8);
     const gap=curves.dates.indexOf("2026-09-22");
     assert.ok(gap>=0);
     for(const row of period.comparisons){

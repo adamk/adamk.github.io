@@ -7,8 +7,8 @@ test("obsolete combined CORE+EX archive is absent from public page and runtime",
   assert.doesNotMatch(page,/Archived Research|archivedCombinedResearch|\+924\.14%|Foxchase Combined|Multi-Day/);
   assert.doesNotMatch(page,/historical_comparison_20261013|combined_research_20261003|multiday_research_20261003/);
   assert.doesNotMatch(page,/loadHistoricalComparison|algo-pnl-research-integrity\.js/);
-  assert.match(page,/core-period-page-20261218-spy\.js/);
-  assert.match(text("js/core-period-page-20261218-spy.js"),/core-strategy-20261218-spy\.json/);
+  assert.match(page,/core-period-page-dec18\.js/);
+  assert.match(text("js/core-period-page-dec18.js"),/core-dec18\.json/);
 });
 
 test("CORE-only page keeps concise production-status and modeled-P&L disclosure",()=>{
