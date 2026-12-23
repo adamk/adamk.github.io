@@ -1,0 +1,35 @@
+name: Planner browser regression
+
+on:
+  pull_request:
+    paths:
+      - 'planner/**'
+      - '.github/workflows/planner-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'planner/**'
+      - '.github/workflows/planner-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  planner-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node planner/tests/short-sizing.test.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node planner/tests/browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: planner-browser-screenshots
+          path: planner-*.png
+          if-no-files-found: ignore
