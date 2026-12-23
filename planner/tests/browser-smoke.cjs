@@ -47,7 +47,7 @@ const path = require("node:path");
     assert.equal(await text("recommendedContracts"),"3");
     await page.locator('[data-grade="A+"]').click();
     assert.equal(await text("recommendedContracts"),"6");
-    assert.equal(await page.locator(\'[data-symbol="SPX"]\').evaluate(el=>el.classList.contains("active")),true);
+    assert.equal(await page.locator('[data-symbol="SPX"]').evaluate(el=>el.classList.contains("active")),true);
     await page.locator("#short-mode").click();
     assert.equal(await text("shortQty"),"1");
     assert.equal(await page.locator("#long-panel").isVisible(),false);
