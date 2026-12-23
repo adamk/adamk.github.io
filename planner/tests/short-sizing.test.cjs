@@ -1,0 +1,23 @@
+const assert=require("node:assert/strict");
+const fs=require("fs"),vm=require("vm"),path=require("path");
+const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+const script=(s,id)=>s.match(new RegExp('<script id="'+id+'">([\\s\\S]+?)</script>'))[1];
+const context={document:{addEventListener(){}}};vm.createContext(context);vm.runInContext(script(html,"short-planner-script"),context);
+const calc=context.calculateShortPosition, strikes=context.indicativeShortStrikes;
+const v={strategy:"put",equity:500000,risk:2,bp:500000,width:25,callWidth:30,credit:1.5,stop:2,target:50,fee:1.5};
+let r=calc(v);
+assert.equal(r.qty,4);assert.equal(r.unitLoss,2356);assert.equal(r.totalLoss,9424);assert.equal(r.bpUsed,9400);assert.equal(r.stopLoss,624);assert.equal(r.targetProfit,276);assert.equal(r.maxProfit,576);assert.equal(r.accountRisk,1.8848);
+r=calc({...v,strategy:"condor"});assert.equal(r.qty,3);assert.equal(r.unitLoss,2862);assert.equal(r.totalLoss,8586);assert.equal(r.bpUsed,8550);assert.equal(r.fees,36);assert.equal(r.targetProfit,189);assert.equal(r.stopLoss,486);
+assert.equal(calc({...v,bp:2355.99}).qty,0);assert.equal(calc({...v,bp:2356}).qty,1);
+assert.equal(calc({...v,equity:2356,risk:100}).qty,1);
+assert.equal(calc({...v,risk:0}).qty,0);assert.equal(calc({...v,credit:25}).error!==undefined,true);
+assert.equal(calc({...v,stop:20}).stopValid,false);assert.equal(calc({...v,stop:20}).stopLoss,null);
+assert.equal(calc({...v,target:100}).targetDebit,0);
+assert.equal(calc({...v,target:1,fee:2}).be,null);
+assert.equal(calc({...v,credit:NaN}).error!==undefined,true);
+assert.equal(calc({...v,strategy:"condor",callWidth:NaN}).error!==undefined,true);
+let q=strikes({...v,spot:7352,em:32,multiple:3,interval:5});assert.equal(q.put,7255);assert.equal(q.call,7450);assert.equal(q.putLong,7230);
+q=strikes({...v,strategy:"condor",spot:7352,em:32,multiple:3,interval:5});assert.equal(q.callLong,7480);
+let state=123456789;const next=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+for(let k=0;k<1000;k++){const data={...v,equity:1+next()*1e6,risk:next()*100,bp:next()*1e6,width:5,credit:Math.round((.5+next()*3)*100)/100};const res=calc(data);assert.ok(res.totalLoss<=res.budget+1e-6);assert.ok(res.totalLoss<=res.available+1e-6);}
+console.log("PASS: pure calculation cases, 1,000 randomized cap checks");
