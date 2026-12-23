@@ -598,7 +598,7 @@
       button.addEventListener("click", function () {
         grade = button.dataset.grade;
         fields.deploymentPct.value = gradeRules[grade].deploymentPct;
-        document.querySelectorAll(".grade-button").forEach(function (item) { item.classList.toggle("active", item === button); });
+        document.querySelectorAll(".grade-button:not(.symbol-button)").forEach(function (item) { item.classList.toggle("active", item === button); });
         update();
       });
     });
