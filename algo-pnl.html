@@ -18,7 +18,7 @@
   <meta charset="UTF-8">
   <title>Foxchase SPY 0DTE Strategy | Foxchase Trading</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Historical results for the Foxchase SPY 0DTE Strategy compared with SPY buy and hold. Live performance reporting is paused while execution reliability and trade reconciliation are reviewed.">
+  <meta name="description" content="Explore hypothetical results for the Foxchase SPY 0DTE Strategy and compare its historical performance with SPY buy and hold.">
   <link rel="stylesheet" href="styles.css">
   <style>
     /* Keep first-paint metrics aligned with the loaded stylesheet baseline. */
@@ -31,7 +31,6 @@
       line-height:1.5;
     }
     .pnl-wrap { max-width:1120px; margin:48px auto; padding:0 24px; color:#172033; }
-    .pnl-note { background:#fff8e5; border:1px solid #e8c66a; color:#2b2b2b; padding:16px; border-radius:10px; margin:20px 0; line-height:1.5; }
     .pnl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:25px 0; }
     .pnl-card { border:1px solid #ddd; border-radius:10px; padding:16px; background:#fff; }
     .pnl-label { color:#666; font-size:14px; }
@@ -358,7 +357,6 @@
 
     .pnl-card,
     .research-card,
-    .pnl-note,
     .chart-box {
       min-width: 0;
       max-width: 100%;
@@ -637,15 +635,10 @@
 <div class="pnl-wrap">
     <section class="performance-hero" aria-labelledby="performance-title">
       <div>
-        <p class="performance-kicker">Historical Strategy Research</p>
+        <p class="performance-kicker">Foxchase Algo Research</p>
         <h1 id="performance-title">Foxchase SPY 0DTE Strategy</h1>
-        <p class="performance-intro">Historical, modeled research is shown separately from live trading and does not establish verified live performance.</p>
+        <p class="performance-intro">The strategy is currently in the research and validation phase. We use historical backtests and forward testing to evaluate its performance. All results are hypothetical and do not represent actual brokerage executions.</p>
       </div>
-    </section>
-
-    <section class="pnl-note" role="status" aria-labelledby="live-performance-paused-title">
-      <h2 id="live-performance-paused-title">Live Performance Reporting Paused</h2>
-      <p>Live algorithm performance reporting is temporarily unavailable while execution reliability and trade reconciliation are being reviewed. Live figures require actual brokerage fills reconciled to the strategy. Paper fills and historical simulations are reported separately.</p>
     </section>
 
 <details><summary>Strategy and execution assumptions</summary>    <p class="small">The strategy models intraday SPY credit spreads that expire the same day. Each setup has its own entry and exit rules. A spread pairs a short option with a long option of the same type at a different strike, collecting an initial credit and defining the spread’s risk at expiration.</p>

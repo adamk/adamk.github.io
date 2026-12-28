@@ -11,7 +11,7 @@ test("obsolete combined CORE+EX archive is absent from public page and runtime",
   assert.match(text("js/core-period-page-dec19.js"),/core-dec19\.json/);
 });
 
-test("SPY 0DTE strategy page identifies the five modeled setups and preserves the live disclosure",()=>{
+test("SPY 0DTE strategy page identifies the five modeled setups and discloses hypothetical results",()=>{
   const page=text("algo-pnl.html");
   assert.match(page,/<h1 id="performance-title">Foxchase SPY 0DTE Strategy<\/h1>/);
   assert.doesNotMatch(page,/\bCORE\b/);
@@ -27,8 +27,8 @@ test("SPY 0DTE strategy page identifies the five modeled setups and preserves th
   assert.ok(page.includes("The Foxchase SPY 0DTE Strategy uses five intraday setups — R1 EM Bear, R1 SPX Narrow, R4 Failed PML Reclaim, R4 PML Break and R5 Late Lower EM."));
   assert.match(page,/Results are modeled, not actual live-account P&amp;L/);
   assert.doesNotMatch(page,/enabled in production/i);
-  assert.match(page,/Live Performance Reporting Paused/);
-  assert.match(page,/Live algorithm performance reporting is temporarily unavailable while execution reliability and trade reconciliation are being reviewed/);
+  assert.doesNotMatch(page,/Live Performance Reporting Paused|live-performance-paused-title/);
+  assert.match(page,/All results are hypothetical and do not represent actual brokerage executions/);
 });
 
 test("public page omits the standalone EX research presentation",()=>{
