@@ -10,13 +10,12 @@
 
   function apply(theme) {
     saved = theme;
-    if (theme) root.dataset.theme = theme;
-    else delete root.dataset.theme;
+    root.dataset.theme = theme || "light";
     updateButton();
   }
 
   function currentTheme() {
-    return saved || (media.matches ? "dark" : "light");
+    return saved || "light";
   }
 
   function updateButton() {
@@ -28,8 +27,7 @@
     button.setAttribute("aria-pressed", String(dark));
   }
 
-  if (saved) root.dataset.theme = saved;
-  else delete root.dataset.theme;
+  root.dataset.theme = saved || "light";
 
   function mount() {
     const nav = document.querySelector(".navbar .container, .foxchase-header-wrap");
