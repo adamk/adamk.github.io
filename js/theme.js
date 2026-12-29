@@ -32,7 +32,7 @@
   else delete root.dataset.theme;
 
   function mount() {
-    const nav = document.querySelector(".navbar .container");
+    const nav = document.querySelector(".navbar .container, .foxchase-main-nav");
     if (!nav || document.querySelector(".theme-toggle")) return;
     const button = document.createElement("button");
     button.type = "button";

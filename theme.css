@@ -254,3 +254,65 @@ body [style*="color: #6c757d"] { color: var(--fc-muted) !important; }
     color: var(--fc-muted) !important;
   }
 }
+
+/* Planner-specific surfaces and navigation use a separate visual system. */
+:root[data-theme="dark"] html,
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] body #planner-app,
+:root[data-theme="dark"] body .foxchase-main-nav {
+  background: var(--fc-page) !important;
+  background-color: var(--fc-page) !important;
+}
+:root[data-theme="dark"] body #planner-app { color: var(--fc-text) !important; }
+:root[data-theme="dark"] body #planner-app .planner-label,
+:root[data-theme="dark"] body #planner-app .planner-help,
+:root[data-theme="dark"] body #planner-app .planner-affix,
+:root[data-theme="dark"] body #planner-app .planner-intro,
+:root[data-theme="dark"] body #planner-app .grade-explanation {
+  color: var(--fc-muted) !important;
+}
+:root[data-theme="dark"] body #planner-app .grade-explanation {
+  background: var(--fc-surface-raised) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body #planner-app .mode-button:not(.active),
+:root[data-theme="dark"] body #planner-app .grade-button:not(.active),
+:root[data-theme="dark"] body .foxchase-main-nav {
+  background: var(--fc-surface) !important;
+  color: var(--fc-text) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .foxchase-main-nav a {
+  color: var(--fc-text) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) html,
+  :root:not([data-theme]) body,
+  :root:not([data-theme]) body #planner-app,
+  :root:not([data-theme]) body .foxchase-main-nav {
+    background: var(--fc-page) !important;
+    background-color: var(--fc-page) !important;
+  }
+  :root:not([data-theme]) body #planner-app { color: var(--fc-text) !important; }
+  :root:not([data-theme]) body #planner-app .planner-label,
+  :root:not([data-theme]) body #planner-app .planner-help,
+  :root:not([data-theme]) body #planner-app .planner-affix,
+  :root:not([data-theme]) body #planner-app .planner-intro,
+  :root:not([data-theme]) body #planner-app .grade-explanation {
+    color: var(--fc-muted) !important;
+  }
+  :root:not([data-theme]) body #planner-app .grade-explanation {
+    background: var(--fc-surface-raised) !important;
+    border-color: var(--fc-border) !important;
+  }
+  :root:not([data-theme]) body #planner-app .mode-button:not(.active),
+  :root:not([data-theme]) body #planner-app .grade-button:not(.active),
+  :root:not([data-theme]) body .foxchase-main-nav {
+    background: var(--fc-surface) !important;
+    color: var(--fc-text) !important;
+    border-color: var(--fc-border) !important;
+  }
+  :root:not([data-theme]) body .foxchase-main-nav a {
+    color: var(--fc-text) !important;
+  }
+}
