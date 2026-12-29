@@ -369,3 +369,12 @@ body [style*="color: #6c757d"] { color: var(--fc-muted) !important; }
     margin-left: auto;
   }
 }
+
+:root[data-theme="dark"] body .foxchase-site-header .foxchase-brand {
+  color: var(--fc-text) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body .foxchase-site-header .foxchase-brand {
+    color: var(--fc-text) !important;
+  }
+}
