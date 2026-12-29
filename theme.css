@@ -219,3 +219,38 @@ body [style*="color: #6c757d"] { color: var(--fc-muted) !important; }
   :root:not([data-theme]) body h2[style*="color:#b45309"],
   :root:not([data-theme]) body h2[style*="color: #b45309"] { color: #f4b942 !important; }
 }
+/* Keep navigation and body copy readable against the dark surfaces. */
+:root[data-theme="dark"] body .navbar .nav-link,
+:root[data-theme="dark"] body .navbar-brand {
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .navbar .nav-link.active {
+  color: #f4b942 !important;
+}
+:root[data-theme="dark"] body .description,
+:root[data-theme="dark"] body .content .description,
+:root[data-theme="dark"] body .text-muted,
+:root[data-theme="dark"] body .text-secondary,
+:root[data-theme="dark"] body .text-body-secondary,
+:root[data-theme="dark"] body small,
+:root[data-theme="dark"] body .small {
+  color: var(--fc-muted) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body .navbar .nav-link,
+  :root:not([data-theme]) body .navbar-brand {
+    color: var(--fc-text) !important;
+  }
+  :root:not([data-theme]) body .navbar .nav-link.active {
+    color: #f4b942 !important;
+  }
+  :root:not([data-theme]) body .description,
+  :root:not([data-theme]) body .content .description,
+  :root:not([data-theme]) body .text-muted,
+  :root:not([data-theme]) body .text-secondary,
+  :root:not([data-theme]) body .text-body-secondary,
+  :root:not([data-theme]) body small,
+  :root:not([data-theme]) body .small {
+    color: var(--fc-muted) !important;
+  }
+}
