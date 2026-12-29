@@ -351,3 +351,21 @@ body [style*="color: #6c757d"] { color: var(--fc-muted) !important; }
   }
   :root:not([data-theme]) body .foxchase-menu-toggle span { background: var(--fc-text) !important; }
 }
+
+/* Planner header surface and toggle placement. */
+:root[data-theme="dark"] body .foxchase-site-header {
+  background: var(--fc-page) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .foxchase-site-header .theme-toggle {
+  margin-left: auto;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body .foxchase-site-header {
+    background: var(--fc-page) !important;
+    border-color: var(--fc-border) !important;
+  }
+  :root:not([data-theme]) body .foxchase-site-header .theme-toggle {
+    margin-left: auto;
+  }
+}
