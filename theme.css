@@ -378,3 +378,115 @@ body [style*="color: #6c757d"] { color: var(--fc-muted) !important; }
     color: var(--fc-text) !important;
   }
 }
+
+/* Blog page surfaces and copy. */
+:root[data-theme="dark"] body .blog-page {
+  background: var(--fc-page) !important;
+}
+:root[data-theme="dark"] body .blog-intro-panel,
+:root[data-theme="dark"] body .article-list,
+:root[data-theme="dark"] body .article-row {
+  background: var(--fc-surface) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .series-panel {
+  background: var(--fc-surface-raised) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .blog-intro-panel h1,
+:root[data-theme="dark"] body .blog-section-heading h2 {
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .blog-intro-panel p,
+:root[data-theme="dark"] body .blog-section-heading p,
+:root[data-theme="dark"] body .article-row p {
+  color: var(--fc-muted) !important;
+}
+:root[data-theme="dark"] body .article-row h3,
+:root[data-theme="dark"] body .article-arrow {
+  color: var(--fc-link) !important;
+}
+:root[data-theme="dark"] body .article-row:hover {
+  background: var(--fc-surface-raised) !important;
+}
+:root[data-theme="dark"] body .article-row + .article-row {
+  border-color: var(--fc-border) !important;
+}
+
+/* Algo research page surfaces and typography. */
+:root[data-theme="dark"] body .pnl-wrap {
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap h1,
+:root[data-theme="dark"] body .pnl-wrap h2,
+:root[data-theme="dark"] body .pnl-wrap h3,
+:root[data-theme="dark"] body .pnl-wrap h4,
+:root[data-theme="dark"] body .pnl-wrap p,
+:root[data-theme="dark"] body .pnl-wrap dt,
+:root[data-theme="dark"] body .pnl-wrap dd,
+:root[data-theme="dark"] body .pnl-wrap summary,
+:root[data-theme="dark"] body .pnl-wrap label,
+:root[data-theme="dark"] body .pnl-wrap th,
+:root[data-theme="dark"] body .pnl-wrap td {
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .pnl-label,
+:root[data-theme="dark"] body .pnl-wrap .small,
+:root[data-theme="dark"] body .pnl-wrap .research-detail,
+:root[data-theme="dark"] body .pnl-wrap .core-slippage-note,
+:root[data-theme="dark"] body .pnl-wrap .core-comparison-stats dt {
+  color: var(--fc-muted) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .pnl-card,
+:root[data-theme="dark"] body .pnl-wrap .chart-box,
+:root[data-theme="dark"] body .pnl-wrap .core-comparison-card-primary {
+  background: var(--fc-surface) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .replay-summary {
+  background: var(--fc-surface-raised) !important;
+  color: var(--fc-text) !important;
+  border-color: #d99a45 !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .replay-summary h4 {
+  color: #f4b942 !important;
+}
+:root[data-theme="dark"] body .pnl-wrap #activity {
+  background: var(--fc-border) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap #activity div {
+  background: var(--fc-surface) !important;
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap #coreRules,
+:root[data-theme="dark"] body .pnl-wrap #limitOrderStudy {
+  background: var(--fc-surface) !important;
+  color: var(--fc-text) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap #coreRules summary,
+:root[data-theme="dark"] body .pnl-wrap #limitOrderStudy summary,
+:root[data-theme="dark"] body .pnl-wrap #limitOrderStudy tfoot {
+  background: var(--fc-surface-raised) !important;
+  color: var(--fc-text) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap #coreRules h4,
+:root[data-theme="dark"] body .pnl-wrap #coreRules dt {
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .curve-view-toggle {
+  background: var(--fc-surface-raised) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .curve-view-toggle button:not(.active) {
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .curve-view-toggle button.active {
+  background: #334155 !important;
+  color: var(--fc-text) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap a:not(.btn):not(.nav-link) {
+  color: var(--fc-link) !important;
+}
