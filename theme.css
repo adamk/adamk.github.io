@@ -484,3 +484,20 @@ body [style*="color: #6c757d"] { color: var(--fc-muted) !important; }
 :root[data-theme="dark"] body .pnl-wrap a:not(.btn):not(.nav-link) {
   color: var(--fc-link) !important;
 }
+
+/* Keep modeled results tables legible in dark mode. */
+:root[data-theme="dark"] body .pnl-wrap .research-table-wrap {
+  background: var(--fc-surface) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .research-table,
+:root[data-theme="dark"] body .pnl-wrap .research-table th,
+:root[data-theme="dark"] body .pnl-wrap .research-table td {
+  background: var(--fc-surface) !important;
+  color: var(--fc-text) !important;
+  border-color: var(--fc-border) !important;
+}
+:root[data-theme="dark"] body .pnl-wrap .research-table th {
+  background: var(--fc-surface-raised) !important;
+  color: var(--fc-text) !important;
+}
